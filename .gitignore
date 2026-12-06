@@ -24,7 +24,7 @@ yarn-error.log
 building-management/client/client/.vscode
 
 # Miscellaneous
-/.angular/cache
+building-management/client/client/.angular
 .sass-cache/
 /connect.lock
 /coverage
