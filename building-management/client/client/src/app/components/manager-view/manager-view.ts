@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { TicketManangement } from '../../../services/ticket-manangement';
+import { UnitManagement } from '../../../services/unit-management';
 import { MaintenanceTicket, TicketPriority, TicketStatus, Unit, UnitStatus } from '../../../shared/models';
 import { DashboardStatistics } from './dashboard-statistics/dashboard-statistics';
 
@@ -11,23 +12,19 @@ import { DashboardStatistics } from './dashboard-statistics/dashboard-statistics
 })
 export class ManagerView {
   private _ticketManagement = inject(TicketManangement);
+  private _unitManagment = inject(UnitManagement);
+
   readonly tickets = this._ticketManagement.tickets;
   readonly openTicketsCount = this._ticketManagement.openTicketsCount;
+  readonly units = this._unitManagment.units;
+
   previewPhotoModal = signal<MaintenanceTicket | null>(null);
   // Core Maintenance Tickets State
   managerTab = signal<'UNITS' | 'TICKETS'>('UNITS');
   selectedUnitForLease = signal<Unit | null>(null);
 
 
-  // Core Units State
-  units = signal<Unit[]>([
-    { id: 'u1', unitNumber: '101', floor: 1, monthlyRent: 1850, status: 'OCCUPIED', tenantId: 'usr_elena', tenantName: 'Elena Rostova', leaseStart: '2026-01-01', leaseEnd: '2026-12-31' },
-    { id: 'u2', unitNumber: '102', floor: 1, monthlyRent: 1900, status: 'VACANT', tenantId: null, tenantName: null, leaseStart: null, leaseEnd: null },
-    { id: 'u3', unitNumber: '201', floor: 2, monthlyRent: 2100, status: 'OCCUPIED', tenantId: 'usr_marcus', tenantName: 'Marcus Vance', leaseStart: '2026-03-01', leaseEnd: '2027-02-28' },
-    { id: 'u4', unitNumber: '204', floor: 2, monthlyRent: 2150, status: 'OCCUPIED', tenantId: 'usr_alex', tenantName: 'Alex Rivera', leaseStart: '2026-02-01', leaseEnd: '2027-01-31' },
-    { id: 'u5', unitNumber: '301', floor: 3, monthlyRent: 2400, status: 'MAINTENANCE', tenantId: null, tenantName: null, leaseStart: null, leaseEnd: null },
-    { id: 'u6', unitNumber: '302', floor: 3, monthlyRent: 2450, status: 'VACANT', tenantId: null, tenantName: null, leaseStart: null, leaseEnd: null }
-  ]);
+
 
 
   getTicketStatusSelectClass(status: TicketStatus): string {
@@ -126,4 +123,31 @@ export class ManagerView {
     this.unitSearch.set(value);
   }
 
+  confirmAssignLease(): void {
+    // const targetUnit = this.selectedUnitForLease();
+    // if (!targetUnit || this.assignLeaseForm.invalid) return;
+
+    // const { tenantId, startDate, endDate } = this.assignLeaseForm.value;
+    // const tenant = this.availableTenants.find((t: { id: any; }) => t.id === tenantId);
+    // if (!tenant) return;
+
+    // // Atomic state update simulating DB transaction (Lease insert + Unit OCCUPIED update)
+    // this.units.update(list =>
+    //   list.map(u =>
+    //     u.id === targetUnit.id
+    //       ? {
+    //         ...u,
+    //         status: 'OCCUPIED',
+    //         tenantId: tenant.id,
+    //         tenantName: tenant.name,
+    //         leaseStart: startDate,
+    //         leaseEnd: endDate
+    //       }
+    //       : u
+    //   )
+    // );
+
+    // this.selectedUnitForLease.set(null);
+    // this.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
+  }
 }

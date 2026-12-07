@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TicketManangement } from '../../../../services/ticket-manangement';
+import { UnitManagement } from '../../../../services/unit-management';
 
 @Component({
   selector: 'app-dashboard-statistics',
@@ -9,7 +10,14 @@ import { TicketManangement } from '../../../../services/ticket-manangement';
 })
 export class DashboardStatistics {
   private _ticketManagement = inject(TicketManangement);
+  private _unitManagment = inject(UnitManagement);
+
   readonly tickets = this._ticketManagement.tickets;
   readonly openTicketsCount = this._ticketManagement.openTicketsCount;
   readonly urgentTicketsCount = this._ticketManagement.urgentTicketsCount;
+  readonly monthlyRevenue = this._unitManagment.monthlyRevenue;
+  readonly totalUnits = this._unitManagment.totalUnits;
+  readonly occupiedCount = this._unitManagment.occupiedCount;
+  readonly occupancyRate = this._unitManagment.occupancyRate;
+  readonly vacantCount = this._unitManagment.vacantCount;
 }

@@ -1,5 +1,6 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { UnitManagement } from '../services/unit-management';
 import { UserRole, Unit, MaintenanceTicket, TenantOption, TicketStatus, TicketPriority, UnitStatus } from '../shared/models';
 import { ManagerView } from './components/manager-view/manager-view';
 
@@ -12,6 +13,8 @@ import { ManagerView } from './components/manager-view/manager-view';
 
 export class App {
   private fb = new FormBuilder();
+  private _unitManager = inject(UnitManagement);
+  readonly units = this._unitManager.units;
 
   // Active simulated role
   currentRole = signal<UserRole>('MANAGER');
@@ -51,16 +54,7 @@ export class App {
     description: ['', [Validators.required, Validators.minLength(8)]]
   });
 
-  // Derived KPI Signals
-  totalUnits = computed(() => this.units().length);
-  occupiedCount = computed(() => this.units().filter(u => u.status === 'OCCUPIED').length);
-  vacantCount = computed(() => this.units().filter(u => u.status === 'VACANT').length);
-  occupancyRate = computed(() => Math.round((this.occupiedCount() / this.totalUnits()) * 100));
-  monthlyRevenue = computed(() =>
-    this.units()
-      .filter(u => u.status === 'OCCUPIED')
-      .reduce((sum, u) => sum + u.monthlyRent, 0)
-  );
+
 
 
 
@@ -78,33 +72,7 @@ export class App {
   }
 
 
-  confirmAssignLease(): void {
-    const targetUnit = this.selectedUnitForLease();
-    if (!targetUnit || this.assignLeaseForm.invalid) return;
 
-    const { tenantId, startDate, endDate } = this.assignLeaseForm.value;
-    const tenant = this.availableTenants.find((t: { id: any; }) => t.id === tenantId);
-    if (!tenant) return;
-
-    // Atomic state update simulating DB transaction (Lease insert + Unit OCCUPIED update)
-    this.units.update(list =>
-      list.map(u =>
-        u.id === targetUnit.id
-          ? {
-            ...u,
-            status: 'OCCUPIED',
-            tenantId: tenant.id,
-            tenantName: tenant.name,
-            leaseStart: startDate,
-            leaseEnd: endDate
-          }
-          : u
-      )
-    );
-
-    this.selectedUnitForLease.set(null);
-    this.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
-  }
 
 
 
