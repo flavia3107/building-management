@@ -1,1 +1,198 @@
-<p>manager-view works!</p>
+<div class="space-y-8">
+	<!-- Header -->
+	<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+		<div>
+			<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Building Manager Dashboard</h1>
+			<p class="text-sm text-slate-500 mt-1">Monitor unit occupancy, execute atomic lease assignments, and triage
+				maintenance requests.</p>
+		</div>
+		<div
+			class="inline-flex items-center gap-2 text-xs font-mono bg-indigo-50 text-indigo-700 border border-indigo-200 px-3 py-1.5 rounded-lg">
+			<span>RBAC: MANAGER</span>
+			<span>•</span>
+			<span>POST /api/leases (Transactional)</span>
+		</div>
+	</div>
+
+	<!-- KPI Cards -->
+	<app-dashboard-statistics [tickets]="tickets()" />
+
+	<!-- Section Tabs -->
+	<div class="border-b border-slate-200 flex items-center gap-6">
+		<button type="button" (click)="managerTab.set('UNITS')"
+			[class]="managerTab() === 'UNITS'
+			? 'border-b-2 border-indigo-600 text-indigo-600 font-semibold py-3 text-sm flex items-center gap-2 cursor-pointer'
+			: 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium py-3 text-sm flex items-center gap-2 cursor-pointer'">
+			<span>Units & Leases Directory</span>
+			<span class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700">{{ units().length }}</span>
+		</button>
+
+		<button type="button" (click)="managerTab.set('TICKETS')"
+			[class]="managerTab() === 'TICKETS'
+			? 'border-b-2 border-indigo-600 text-indigo-600 font-semibold py-3 text-sm flex items-center gap-2 cursor-pointer'
+			: 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium py-3 text-sm flex items-center gap-2 cursor-pointer'">
+			<span>Maintenance Ticket Triage</span>
+			<span class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800">{{ openTicketsCount() }}</span>
+		</button>
+	</div>
+
+	<!-- Tab 1: Units & Leases Directory -->
+	@if (managerTab() === 'UNITS') {
+	<section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+		<!-- Filter Controls -->
+		<div
+			class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/60">
+			<div class="relative flex-1 max-w-md">
+				<svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none"
+					stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+				</svg>
+				<input type="text" [value]="unitSearch()" (input)="onSearchInput($event)"
+					placeholder="Search by unit number or tenant name..."
+					class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+			</div>
+
+			<div class="flex items-center gap-2 flex-wrap">
+				@for (status of ['ALL', 'OCCUPIED', 'VACANT', 'MAINTENANCE']; track status) {
+				<button type="button" (click)="unitStatusFilter.set(status)"
+					[class]="unitStatusFilter() === status
+					? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer'
+					: 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer'">
+					{{ status }}
+				</button>
+				}
+			</div>
+		</div>
+
+		<!-- Responsive Table -->
+		<div class="overflow-x-auto">
+			<table class="w-full text-left border-collapse">
+				<thead>
+					<tr
+						class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+						<th class="py-3.5 px-5">Unit</th>
+						<th class="py-3.5 px-4">Floor</th>
+						<th class="py-3.5 px-4">Monthly Rent</th>
+						<th class="py-3.5 px-4">Status</th>
+						<th class="py-3.5 px-4">Active Tenant</th>
+						<th class="py-3.5 px-4">Lease End</th>
+						<th class="py-3.5 px-5 text-right">Actions</th>
+					</tr>
+				</thead>
+				<tbody class="divide-y divide-slate-200 text-sm">
+					@for (unit of filteredUnits(); track unit.id) {
+					<tr class="hover:bg-slate-50/80 transition-colors">
+						<td class="py-4 px-5 font-bold text-slate-900">Unit {{ unit.unitNumber }}</td>
+						<td class="py-4 px-4 text-slate-600">Floor {{ unit.floor }}</td>
+						<td class="py-4 px-4 font-medium text-slate-900">\${{ unit.monthlyRent.toLocaleString() }}</td>
+						<td class="py-4 px-4">
+							<span [class]="getUnitStatusBadgeClass(unit.status)">
+								{{ unit.status }}
+							</span>
+						</td>
+						<td class="py-4 px-4">
+							@if (unit.tenantName) {
+							<div class="flex items-center gap-2">
+								<span
+									class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-xs flex items-center justify-center">
+									{{ unit.tenantName.charAt(0) }}
+								</span>
+								<span class="font-medium text-slate-800">{{ unit.tenantName }}</span>
+							</div>
+							} @else {
+							<span class="text-slate-400 italic">Unassigned</span>
+							}
+						</td>
+						<td class="py-4 px-4 text-slate-600 font-mono text-xs">
+							{{ unit.leaseEnd || '—' }}
+						</td>
+						<td class="py-4 px-5 text-right">
+							@if (unit.status === 'VACANT') {
+							<button type="button" (click)="openAssignModal(unit)"
+								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer">
+								<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+									viewBox="0 0 24 24">
+									<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+								</svg>
+								Assign Lease
+							</button>
+							} @else if (unit.status === 'OCCUPIED') {
+							<button type="button" (click)="terminateLease(unit)"
+								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+								Terminate Lease
+							</button>
+							} @else {
+							<button type="button" (click)="markUnitReady(unit)"
+								class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+								Mark Vacant
+							</button>
+							}
+						</td>
+					</tr>
+					} @empty {
+					<tr>
+						<td colspan="7" class="py-10 text-center text-slate-500 text-sm">
+							No units match your current filter criteria.
+						</td>
+					</tr>
+					}
+				</tbody>
+			</table>
+		</div>
+	</section>
+	}
+
+	<!-- Tab 2: Maintenance Ticket Triage -->
+	@if (managerTab() === 'TICKETS') {
+	<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+		@for (ticket of tickets(); track ticket.id) {
+		<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs flex flex-col justify-between gap-4">
+			<div>
+				<div class="flex items-start justify-between gap-3">
+					<div class="flex items-center gap-2 flex-wrap">
+						<span [class]="getPriorityBadgeClass(ticket.priority)">{{ ticket.priority }}</span>
+						<span class="text-xs font-bold text-slate-700 bg-slate-100 px-2.5 py-0.5 rounded-md">
+							Unit {{ ticket.unitNumber }}
+						</span>
+						<span class="text-xs text-slate-400">{{ ticket.createdAt }}</span>
+					</div>
+
+					<!-- Live Status Selector -->
+					<select [value]="ticket.status" (change)="updateTicketStatus(ticket.id, $event)"
+						aria-label="Update Ticket Status" [class]="getTicketStatusSelectClass(ticket.status)">
+						<option value="OPEN">OPEN</option>
+						<option value="IN_PROGRESS">IN_PROGRESS</option>
+						<option value="RESOLVED">RESOLVED</option>
+					</select>
+				</div>
+
+				<h3 class="font-bold text-slate-900 text-base mt-3">{{ ticket.title }}</h3>
+				<p class="text-sm text-slate-600 mt-1 leading-relaxed">{{ ticket.description }}</p>
+			</div>
+
+			<div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+				<div class="flex items-center gap-2 text-xs text-slate-600">
+					<span
+						class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-semibold flex items-center justify-center">
+						{{ ticket.tenantName.charAt(0) }}
+					</span>
+					<span>Reported by <strong class="text-slate-800">{{ ticket.tenantName }}</strong></span>
+				</div>
+
+				@if (ticket.hasPhoto) {
+				<button type="button" (click)="previewPhotoModal.set(ticket)"
+					class="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-md cursor-pointer">
+					<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+						<path stroke-linecap="round" stroke-linejoin="round"
+							d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+					</svg>
+					<span>{{ ticket.photoLabel || 'Photo Attached' }}</span>
+				</button>
+				}
+			</div>
+		</div>
+		}
+	</section>
+	}
+</div>
