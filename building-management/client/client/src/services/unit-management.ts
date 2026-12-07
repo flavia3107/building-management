@@ -21,5 +21,10 @@ export class UnitManagement {
   vacantCount = computed(() => this.units().filter(u => u.status === 'VACANT').length);
   occupancyRate = computed(() => Math.round((this.occupiedCount() / this.totalUnits()) * 100));
 
+  selectedUnitForLease = signal<Unit | null>(null);
 
+
+  public updateSelectedUnitForLease(unit: Unit | null) {
+    this.selectedUnitForLease.set(unit);
+  }
 }

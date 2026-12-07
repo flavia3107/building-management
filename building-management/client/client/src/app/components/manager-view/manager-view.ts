@@ -21,7 +21,6 @@ export class ManagerView {
   previewPhotoModal = signal<MaintenanceTicket | null>(null);
   // Core Maintenance Tickets State
   managerTab = signal<'UNITS' | 'TICKETS'>('UNITS');
-  selectedUnitForLease = signal<Unit | null>(null);
 
 
 
@@ -85,7 +84,7 @@ export class ManagerView {
   }
 
   openAssignModal(unit: Unit): void {
-    this.selectedUnitForLease.set(unit);
+    this._unitManagment.updateSelectedUnitForLease(unit);
   }
 
   getUnitStatusBadgeClass(status: UnitStatus): string {
@@ -123,31 +122,5 @@ export class ManagerView {
     this.unitSearch.set(value);
   }
 
-  confirmAssignLease(): void {
-    // const targetUnit = this.selectedUnitForLease();
-    // if (!targetUnit || this.assignLeaseForm.invalid) return;
 
-    // const { tenantId, startDate, endDate } = this.assignLeaseForm.value;
-    // const tenant = this.availableTenants.find((t: { id: any; }) => t.id === tenantId);
-    // if (!tenant) return;
-
-    // // Atomic state update simulating DB transaction (Lease insert + Unit OCCUPIED update)
-    // this.units.update(list =>
-    //   list.map(u =>
-    //     u.id === targetUnit.id
-    //       ? {
-    //         ...u,
-    //         status: 'OCCUPIED',
-    //         tenantId: tenant.id,
-    //         tenantName: tenant.name,
-    //         leaseStart: startDate,
-    //         leaseEnd: endDate
-    //       }
-    //       : u
-    //   )
-    // );
-
-    // this.selectedUnitForLease.set(null);
-    // this.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
-  }
 }

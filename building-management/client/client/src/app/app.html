@@ -257,8 +257,7 @@
           <h3 class="text-lg font-bold text-slate-900 mt-0.5">Assign Lease · Unit {{ unit.unitNumber }}</h3>
           <p class="text-xs text-slate-500 mt-1">Creates active lease row and atomically marks unit as OCCUPIED.</p>
         </div>
-        <button type="button" (click)="selectedUnitForLease.set(null)"
-          class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+        <button type="button" (click)="updateUnit(null)" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
           ✕
         </button>
       </div>
@@ -294,7 +293,7 @@
         </div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
-          <button type="button" (click)="selectedUnitForLease.set(null)"
+          <button type="button" (click)="updateUnit(null)"
             class="px-4 py-2 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">
             Cancel
           </button>

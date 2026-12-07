@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { TicketManangement } from '../services/ticket-manangement';
 import { UnitManagement } from '../services/unit-management';
 import { UserRole, Unit, MaintenanceTicket, TenantOption, TicketStatus, TicketPriority, UnitStatus } from '../shared/models';
 import { ManagerView } from './components/manager-view/manager-view';
@@ -13,12 +14,15 @@ import { ManagerView } from './components/manager-view/manager-view';
 
 export class App {
   private fb = new FormBuilder();
+  private _ticketManagement = inject(TicketManangement);
   private _unitManager = inject(UnitManagement);
   readonly units = this._unitManager.units;
-
+  readonly selectedUnitForLease = this._unitManager.selectedUnitForLease;
+  readonly tickets = this._ticketManagement.tickets;
   // Active simulated role
   currentRole = signal<UserRole>('MANAGER');
 
+  previewPhotoModal = signal<MaintenanceTicket | null>(null);
 
 
   // Modals & UI feedback
@@ -72,7 +76,9 @@ export class App {
   }
 
 
-
+  public updateUnit(unit: Unit | null) {
+    this._unitManager.updateSelectedUnitForLease(unit);
+  }
 
 
 
@@ -118,7 +124,18 @@ export class App {
     }, 3500);
   }
 
-
+  getPriorityBadgeClass(priority: TicketPriority): string {
+    switch (priority) {
+      case 'URGENT':
+        return 'px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700';
+      case 'HIGH':
+        return 'px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-700';
+      case 'MEDIUM':
+        return 'px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700';
+      case 'LOW':
+        return 'px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600';
+    }
+  }
 
 
   getTicketStatusPillClass(status: TicketStatus): string {
@@ -130,5 +147,33 @@ export class App {
       case 'RESOLVED':
         return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
     }
+  }
+
+  confirmAssignLease(): void {
+    const targetUnit = this.selectedUnitForLease();
+    if (!targetUnit || this.assignLeaseForm.invalid) return;
+
+    const { tenantId, startDate, endDate } = this.assignLeaseForm.value;
+    const tenant = this.availableTenants.find((t: { id: any; }) => t.id === tenantId);
+    if (!tenant) return;
+
+    // Atomic state update simulating DB transaction (Lease insert + Unit OCCUPIED update)
+    this.units.update(list =>
+      list.map(u =>
+        u.id === targetUnit.id
+          ? {
+            ...u,
+            status: 'OCCUPIED',
+            tenantId: tenant.id,
+            tenantName: tenant.name,
+            leaseStart: startDate,
+            leaseEnd: endDate
+          }
+          : u
+      )
+    );
+
+    this._unitManager.updateSelectedUnitForLease(null);
+    this.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
   }
 }
