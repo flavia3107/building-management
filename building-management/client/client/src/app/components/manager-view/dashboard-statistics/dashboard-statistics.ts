@@ -1,5 +1,5 @@
-import { Component, computed, input } from '@angular/core';
-import { MaintenanceTicket } from '../../../../shared/models';
+import { Component, inject } from '@angular/core';
+import { TicketManangement } from '../../../../services/ticket-manangement';
 
 @Component({
   selector: 'app-dashboard-statistics',
@@ -8,7 +8,8 @@ import { MaintenanceTicket } from '../../../../shared/models';
   styleUrl: './dashboard-statistics.scss',
 })
 export class DashboardStatistics {
-  tickets = input.required<MaintenanceTicket[]>();
-  urgentTicketsCount = computed(() => this.tickets().filter(t => t.status !== 'RESOLVED' && t.priority === 'URGENT').length);
-
+  private _ticketManagement = inject(TicketManangement);
+  readonly tickets = this._ticketManagement.tickets;
+  readonly openTicketsCount = this._ticketManagement.openTicketsCount;
+  readonly urgentTicketsCount = this._ticketManagement.urgentTicketsCount;
 }
