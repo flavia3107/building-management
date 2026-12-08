@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TicketManangement } from '../services/ticket-manangement';
 import { UnitManagement } from '../services/unit-management';
-import { UserRole, Unit, MaintenanceTicket, TenantOption, TicketStatus, TicketPriority, UnitStatus } from '../shared/models';
+import { UserRole, Unit, MaintenanceTicket, TenantOption, TicketStatus, TicketPriority } from '../shared/models';
 import { ManagerView } from './components/manager-view/manager-view';
 
 @Component({

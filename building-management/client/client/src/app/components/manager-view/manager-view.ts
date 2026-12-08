@@ -1,7 +1,6 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { TicketManangement } from '../../../services/ticket-manangement';
 import { UnitManagement } from '../../../services/unit-management';
-import { MaintenanceTicket, TicketPriority, TicketStatus, Unit, UnitStatus } from '../../../shared/models';
 import { DashboardStatistics } from './dashboard-statistics/dashboard-statistics';
 import { Tickets } from './tickets/tickets';
 import { UnitsDirectory } from './units-directory/units-directory';
@@ -20,28 +19,9 @@ export class ManagerView {
   readonly openTicketsCount = this._ticketManagement.openTicketsCount;
   readonly units = this._unitManagment.units;
 
-  previewPhotoModal = signal<MaintenanceTicket | null>(null);
-  // Core Maintenance Tickets State
   managerTab = signal<'UNITS' | 'TICKETS'>('UNITS');
 
-
-
-
-
-
-
-
-
-
-
-
-  openAssignModal(unit: Unit): void {
-    this._unitManagment.updateSelectedUnitForLease(unit);
+  public updateManagerTab(activeTab: 'UNITS' | 'TICKETS') {
+    this.managerTab.set(activeTab);
   }
-
-
-
-
-
-
 }

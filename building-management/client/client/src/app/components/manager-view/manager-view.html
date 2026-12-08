@@ -20,18 +20,18 @@
 
 	<!-- Section Tabs -->
 	<div class="border-b border-slate-200 flex items-center gap-6">
-		<button type="button" (click)="managerTab.set('UNITS')"
-			[class]="managerTab() === 'UNITS'
-			? 'border-b-2 border-indigo-600 text-indigo-600 font-semibold py-3 text-sm flex items-center gap-2 cursor-pointer'
-			: 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium py-3 text-sm flex items-center gap-2 cursor-pointer'">
+		@let unitClass = 'border-b-2 border-indigo-600 text-indigo-600 font-semibold py-3 text-sm flex items-center
+		gap-2 cursor-pointer';
+		@let ticketClass = 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium py-3 text-sm
+		flex items-center gap-2 cursor-pointer';
+		<button type="button" (click)="updateManagerTab('UNITS')"
+			[class]="managerTab() === 'UNITS' ? unitClass : ticketClass">
 			<span>Units & Leases Directory</span>
 			<span class="px-2 py-0.5 text-xs rounded-full bg-slate-100 text-slate-700">{{ units().length }}</span>
 		</button>
 
-		<button type="button" (click)="managerTab.set('TICKETS')"
-			[class]="managerTab() === 'TICKETS'
-			? 'border-b-2 border-indigo-600 text-indigo-600 font-semibold py-3 text-sm flex items-center gap-2 cursor-pointer'
-			: 'border-b-2 border-transparent text-slate-500 hover:text-slate-800 font-medium py-3 text-sm flex items-center gap-2 cursor-pointer'">
+		<button type="button" (click)="updateManagerTab('TICKETS')"
+			[class]="managerTab() === 'TICKETS' ? unitClass	: ticketClass">
 			<span>Maintenance Ticket Triage</span>
 			<span class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800">{{ openTicketsCount() }}</span>
 		</button>
@@ -39,7 +39,7 @@
 
 	<!-- Tab 1: Units & Leases Directory -->
 	@if (managerTab() === 'UNITS') {
-	<app-units-directory (openModal)="openAssignModal($event)" />
+	<app-units-directory />
 	}
 
 	<!-- Tab 2: Maintenance Ticket Triage -->

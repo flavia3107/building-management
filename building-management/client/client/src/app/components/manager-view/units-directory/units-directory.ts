@@ -11,7 +11,8 @@ import { Unit, UnitStatus } from '../../../../shared/models';
 export class UnitsDirectory {
   private _unitManagment = inject(UnitManagement);
   readonly units = this._unitManagment.units;
-
+  unitSearch = signal('');
+  unitStatusFilter = signal<string>('ALL');
   openModal = output<Unit>();
 
   filteredUnits = computed(() => {
@@ -53,9 +54,8 @@ export class UnitsDirectory {
     // this.triggerToast(`Lease terminated · Unit ${unit.unitNumber} is now VACANT`);
   }
 
-
   openAssignModal(unit: Unit): void {
-    this.openModal.emit(unit);
+    this._unitManagment.updateSelectedUnitForLease(unit);
   }
 
   getUnitStatusBadgeClass(status: UnitStatus): string {
@@ -68,13 +68,6 @@ export class UnitsDirectory {
         return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
     }
   }
-
-  // Filters
-  unitSearch = signal('');
-  unitStatusFilter = signal<string>('ALL');
-  // Filtered Units for Directory
-
-
 
   onSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
