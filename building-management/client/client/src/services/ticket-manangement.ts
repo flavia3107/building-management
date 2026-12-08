@@ -5,6 +5,7 @@ import { MaintenanceTicket } from '../shared/models';
   providedIn: 'root',
 })
 export class TicketManangement {
+  previewPhotoModal = signal<MaintenanceTicket | null>(null);
 
   tickets = signal<MaintenanceTicket[]>([
     {
@@ -52,4 +53,8 @@ export class TicketManangement {
   openTicketsCount = computed(() => this.tickets().filter(t => t.status !== 'RESOLVED').length);
   urgentTicketsCount = computed(() => this.tickets().filter(t => t.status !== 'RESOLVED' && t.priority === 'URGENT').length);
 
+
+  public updatePreviewPhoto(ticket: MaintenanceTicket) {
+    this.previewPhotoModal.set(ticket);
+  }
 }

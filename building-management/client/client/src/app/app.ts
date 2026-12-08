@@ -19,10 +19,11 @@ export class App {
   readonly units = this._unitManager.units;
   readonly selectedUnitForLease = this._unitManager.selectedUnitForLease;
   readonly tickets = this._ticketManagement.tickets;
+  readonly previewPhotoModal = this._ticketManagement.previewPhotoModal;
+
   // Active simulated role
   currentRole = signal<UserRole>('MANAGER');
 
-  previewPhotoModal = signal<MaintenanceTicket | null>(null);
 
 
   // Modals & UI feedback
