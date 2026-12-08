@@ -1,1 +1,102 @@
-<p>units-directory works!</p>
+<section class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+	<!-- Filter Controls -->
+	<div
+		class="p-4 sm:p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/60">
+		<div class="relative flex-1 max-w-md">
+			<svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none"
+				stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+				<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+			</svg>
+			<input type="text" [value]="unitSearch()" (input)="onSearchInput($event)"
+				placeholder="Search by unit number or tenant name..."
+				class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" />
+		</div>
+
+		<div class="flex items-center gap-2 flex-wrap">
+			@for (status of ['ALL', 'OCCUPIED', 'VACANT', 'MAINTENANCE']; track status) {
+			<button type="button" (click)="unitStatusFilter.set(status)"
+				[class]="unitStatusFilter() === status
+				? 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 text-white cursor-pointer'
+				: 'px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 cursor-pointer'">
+				{{ status }}
+			</button>
+			}
+		</div>
+	</div>
+
+	<!-- Responsive Table -->
+	<div class="overflow-x-auto">
+		<table class="w-full text-left border-collapse">
+			<thead>
+				<tr
+					class="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+					<th class="py-3.5 px-5">Unit</th>
+					<th class="py-3.5 px-4">Floor</th>
+					<th class="py-3.5 px-4">Monthly Rent</th>
+					<th class="py-3.5 px-4">Status</th>
+					<th class="py-3.5 px-4">Active Tenant</th>
+					<th class="py-3.5 px-4">Lease End</th>
+					<th class="py-3.5 px-5 text-right">Actions</th>
+				</tr>
+			</thead>
+			<tbody class="divide-y divide-slate-200 text-sm">
+				@for (unit of filteredUnits(); track unit.id) {
+				<tr class="hover:bg-slate-50/80 transition-colors">
+					<td class="py-4 px-5 font-bold text-slate-900">Unit {{ unit.unitNumber }}</td>
+					<td class="py-4 px-4 text-slate-600">Floor {{ unit.floor }}</td>
+					<td class="py-4 px-4 font-medium text-slate-900">\${{ unit.monthlyRent.toLocaleString() }}</td>
+					<td class="py-4 px-4">
+						<span [class]="getUnitStatusBadgeClass(unit.status)">
+							{{ unit.status }}
+						</span>
+					</td>
+					<td class="py-4 px-4">
+						@if (unit.tenantName) {
+						<div class="flex items-center gap-2">
+							<span
+								class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-700 font-semibold text-xs flex items-center justify-center">
+								{{ unit.tenantName.charAt(0) }}
+							</span>
+							<span class="font-medium text-slate-800">{{ unit.tenantName }}</span>
+						</div>
+						} @else {
+						<span class="text-slate-400 italic">Unassigned</span>
+						}
+					</td>
+					<td class="py-4 px-4 text-slate-600 font-mono text-xs">
+						{{ unit.leaseEnd || '—' }}
+					</td>
+					<td class="py-4 px-5 text-right">
+						@if (unit.status === 'VACANT') {
+						<button type="button" (click)="openAssignModal(unit)"
+							class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 shadow-xs transition-colors cursor-pointer">
+							<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+								viewBox="0 0 24 24">
+								<path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+							</svg>
+							Assign Lease
+						</button>
+						} @else if (unit.status === 'OCCUPIED') {
+						<button type="button" (click)="terminateLease(unit)"
+							class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-rose-200 text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer">
+							Terminate Lease
+						</button>
+						} @else {
+						<button type="button" (click)="markUnitReady(unit)"
+							class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer">
+							Mark Vacant
+						</button>
+						}
+					</td>
+				</tr>
+				} @empty {
+				<tr>
+					<td colspan="7" class="py-10 text-center text-slate-500 text-sm">
+						No units match your current filter criteria.
+					</td>
+				</tr>
+				}
+			</tbody>
+		</table>
+	</div>
+</section>
