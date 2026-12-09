@@ -7,7 +7,7 @@
 /bazel-out
 
 # Node
-building-management/client/client/node_modules
+building-management/client/node_modules
 npm-debug.log
 yarn-error.log
 
@@ -21,10 +21,10 @@ yarn-error.log
 *.sublime-workspace
 
 # Visual Studio Code
-building-management/client/client/.vscode
+building-management/client/.vscode
 
 # Miscellaneous
-building-management/client/client/.angular
+building-management/client/.angular
 .sass-cache/
 /connect.lock
 /coverage
