@@ -1,0 +1,44 @@
+<header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
+	<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+		<!-- Brand -->
+		<div class="flex items-center gap-3">
+			<div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center text-white shadow-sm">
+				<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+					<path stroke-linecap="round" stroke-linejoin="round"
+						d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+				</svg>
+			</div>
+			<div>
+				<span
+					class="font-bold text-slate-900 tracking-tight text-lg block leading-none">building-management</span>
+				<span class="text-xs text-slate-500 font-medium">Meridian Heights Residences</span>
+			</div>
+		</div>
+
+		<!-- Role Switcher & Active User Pill -->
+		<div class="flex items-center gap-3">
+			<div class="hidden md:flex items-center gap-2 text-xs text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+				<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+				<span>Simulated Role:</span>
+				<strong class="text-slate-800">{{ currentRole() === 'MANAGER' ? 'Sarah Jenkins (Manager)' : 'Alex Rivera
+					(Tenant · Unit 204)' }}</strong>
+			</div>
+
+			<div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200" role="group"
+				aria-label="Role Switcher">
+				<button type="button" (click)="setRole('MANAGER')"
+					[class]="currentRole() === 'MANAGER'
+              ? 'bg-indigo-600 text-white shadow-xs font-semibold px-3 py-1.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer'
+              : 'text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer'">
+					Manager View
+				</button>
+				<button type="button" (click)="setRole('TENANT')"
+					[class]="currentRole() === 'TENANT'
+              ? 'bg-indigo-600 text-white shadow-xs font-semibold px-3 py-1.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer'
+              : 'text-slate-600 hover:text-slate-900 font-medium px-3 py-1.5 rounded-md text-xs sm:text-sm transition-all cursor-pointer'">
+					Tenant Portal
+				</button>
+			</div>
+		</div>
+	</div>
+</header>

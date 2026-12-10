@@ -1,14 +1,16 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Authentication } from '../services/authentication';
 import { TicketManangement } from '../services/ticket-manangement';
 import { UnitManagement } from '../services/unit-management';
 import { UserRole, MaintenanceTicket, TicketStatus, TicketPriority } from '../shared/models';
 import { AssignLease } from './components/manager-view/assign-lease/assign-lease';
 import { ManagerView } from './components/manager-view/manager-view';
+import { NavigationBar } from './components/navigation-bar/navigation-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, ManagerView, AssignLease],
+  imports: [ReactiveFormsModule, ManagerView, AssignLease, NavigationBar],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -17,28 +19,21 @@ export class App {
   private fb = new FormBuilder();
   private _ticketManagement = inject(TicketManangement);
   private _unitManager = inject(UnitManagement);
+  private _auth = inject(Authentication);
+
   readonly units = this._unitManager.units;
   readonly selectedUnitForLease = this._unitManager.selectedUnitForLease;
   readonly tickets = this._ticketManagement.tickets;
   readonly previewPhotoModal = this._ticketManagement.previewPhotoModal;
-
-  // Active simulated role
-  currentRole = signal<UserRole>('MANAGER');
-
-
+  readonly currentRole = this._auth.currentRole;
 
   // Modals & UI feedback
   showLeasePdfModal = signal(false);
   toastMessage = signal<string | null>(null);
   mockPhotoAttached = signal(false);
-
   // Logged-in Tenant Identity (for Tenant Portal view)
   readonly currentTenantId = 'usr_alex';
   readonly currentTenantName = 'Alex Rivera';
-
-
-
-
 
 
   ticketForm: FormGroup = this.fb.group({
@@ -60,9 +55,6 @@ export class App {
     this.tickets().filter(t => t.tenantId === this.currentTenantId)
   );
 
-  setRole(role: UserRole): void {
-    this.currentRole.set(role);
-  }
 
 
 
