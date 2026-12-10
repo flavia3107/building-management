@@ -1,4 +1,5 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
+import { Notification } from '../../../../services/notification';
 import { UnitManagement } from '../../../../services/unit-management';
 import { Unit, UnitStatus } from '../../../../shared/models';
 
@@ -10,6 +11,8 @@ import { Unit, UnitStatus } from '../../../../shared/models';
 })
 export class UnitsDirectory {
   private _unitManagment = inject(UnitManagement);
+  private _notification = inject(Notification)
+
   readonly units = this._unitManagment.units;
   unitSearch = signal('');
   unitStatusFilter = signal<string>('ALL');
@@ -33,7 +36,7 @@ export class UnitsDirectory {
     this.units.update(list =>
       list.map(u => (u.id === unit.id ? { ...u, status: 'VACANT' } : u))
     );
-    // this.triggerToast(`Unit ${unit.unitNumber} marked as VACANT and ready for leasing`);
+    this._notification.triggerToast(`Unit ${unit.unitNumber} marked as VACANT and ready for leasing`);
   }
 
   terminateLease(unit: Unit): void {
@@ -51,7 +54,7 @@ export class UnitsDirectory {
           : u
       )
     );
-    // this.triggerToast(`Lease terminated · Unit ${unit.unitNumber} is now VACANT`);
+    this._notification.triggerToast(`Lease terminated · Unit ${unit.unitNumber} is now VACANT`);
   }
 
   openAssignModal(unit: Unit): void {

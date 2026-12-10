@@ -29,10 +29,10 @@ export class App {
   readonly tickets = this._ticketManagement.tickets;
   readonly previewPhotoModal = this._ticketManagement.previewPhotoModal;
   readonly currentRole = this._auth.currentRole;
+  readonly toastMessage = this._notification.getMessage();
 
   // Modals & UI feedback
   showLeasePdfModal = signal(false);
-  toastMessage = signal<string>('');
   mockPhotoAttached = signal(false);
   // Logged-in Tenant Identity (for Tenant Portal view)
   readonly currentTenantId = 'usr_alex';

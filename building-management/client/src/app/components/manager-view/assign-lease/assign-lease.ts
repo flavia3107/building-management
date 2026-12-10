@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Notification } from '../../../../services/notification';
 import { UnitManagement } from '../../../../services/unit-management';
 import { TenantOption, Unit } from '../../../../shared/models';
 
@@ -11,6 +12,7 @@ import { TenantOption, Unit } from '../../../../shared/models';
 })
 export class AssignLease {
   private _fb = inject(FormBuilder)
+  private _notification = inject(Notification);
   private _unitManager = inject(UnitManagement);
   readonly unit = this._unitManager.selectedUnitForLease;
   readonly units = this._unitManager.units;
@@ -60,6 +62,6 @@ export class AssignLease {
     );
 
     this._unitManager.updateSelectedUnitForLease(null);
-    // this.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
+    this._notification.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
   }
 }

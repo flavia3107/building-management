@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { Notification } from '../../../../services/notification';
 import { TicketManangement } from '../../../../services/ticket-manangement';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../shared/models';
 
@@ -10,6 +11,7 @@ import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../sha
 })
 export class Tickets {
   private _ticketManangement = inject(TicketManangement);
+  private _notification = inject(Notification);
   readonly tickets = this._ticketManangement.tickets;
 
   public updateTicket(ticket: MaintenanceTicket) {
@@ -32,7 +34,7 @@ export class Tickets {
     this._ticketManangement.tickets.update(list =>
       list.map(t => (t.id === ticketId ? { ...t, status: newStatus } : t))
     );
-    // this.triggerToast(`Ticket status updated to ${newStatus}`);
+    this._notification.triggerToast(`Ticket status updated to ${newStatus}`);
   }
 
   getPriorityBadgeClass(priority: TicketPriority): string {
