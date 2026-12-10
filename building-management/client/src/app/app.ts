@@ -3,11 +3,12 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { TicketManangement } from '../services/ticket-manangement';
 import { UnitManagement } from '../services/unit-management';
 import { UserRole, Unit, MaintenanceTicket, TenantOption, TicketStatus, TicketPriority } from '../shared/models';
+import { AssignLease } from './components/manager-view/assign-lease/assign-lease';
 import { ManagerView } from './components/manager-view/manager-view';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, ManagerView],
+  imports: [ReactiveFormsModule, ManagerView, AssignLease],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -77,9 +78,6 @@ export class App {
   }
 
 
-  public updateUnit(unit: Unit | null) {
-    this._unitManager.updateSelectedUnitForLease(unit);
-  }
 
 
 
