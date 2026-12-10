@@ -1,16 +1,18 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Authentication } from '../services/authentication';
+import { Notification } from '../services/notification';
 import { TicketManangement } from '../services/ticket-manangement';
 import { UnitManagement } from '../services/unit-management';
-import { UserRole, MaintenanceTicket, TicketStatus, TicketPriority } from '../shared/models';
+import { NotificationAlert } from '../shared/features/notification-alert/notification-alert';
+import { MaintenanceTicket, TicketStatus, TicketPriority } from '../shared/models';
 import { AssignLease } from './components/manager-view/assign-lease/assign-lease';
 import { ManagerView } from './components/manager-view/manager-view';
 import { NavigationBar } from './components/navigation-bar/navigation-bar';
 
 @Component({
   selector: 'app-root',
-  imports: [ReactiveFormsModule, ManagerView, AssignLease, NavigationBar],
+  imports: [ReactiveFormsModule, ManagerView, AssignLease, NavigationBar, NotificationAlert],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
@@ -20,6 +22,7 @@ export class App {
   private _ticketManagement = inject(TicketManangement);
   private _unitManager = inject(UnitManagement);
   private _auth = inject(Authentication);
+  private _notification = inject(Notification)
 
   readonly units = this._unitManager.units;
   readonly selectedUnitForLease = this._unitManager.selectedUnitForLease;
@@ -29,7 +32,7 @@ export class App {
 
   // Modals & UI feedback
   showLeasePdfModal = signal(false);
-  toastMessage = signal<string | null>(null);
+  toastMessage = signal<string>('');
   mockPhotoAttached = signal(false);
   // Logged-in Tenant Identity (for Tenant Portal view)
   readonly currentTenantId = 'usr_alex';
@@ -90,17 +93,9 @@ export class App {
     this.tickets.update(list => [newTicket, ...list]);
     this.ticketForm.reset({ title: '', priority: 'MEDIUM', description: '' });
     this.mockPhotoAttached.set(false);
-    this.triggerToast('Maintenance request submitted! Switch to Manager View to triage it.');
+    this._notification.triggerToast('Maintenance request submitted! Switch to Manager View to triage it.');
   }
 
-  private triggerToast(message: string): void {
-    this.toastMessage.set(message);
-    setTimeout(() => {
-      if (this.toastMessage() === message) {
-        this.toastMessage.set(null);
-      }
-    }, 3500);
-  }
 
   getPriorityBadgeClass(priority: TicketPriority): string {
     switch (priority) {

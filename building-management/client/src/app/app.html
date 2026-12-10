@@ -4,15 +4,7 @@
 
   <!-- Toast Notification Banner -->
   @if (toastMessage()) {
-  <div
-    class="fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg border border-slate-700 flex items-center gap-3 transition-all">
-    <div class="w-6 h-6 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-      </svg>
-    </div>
-    <p class="text-sm font-medium">{{ toastMessage() }}</p>
-  </div>
+  <app-notification-alert />
   }
 
   <!-- Main Workspace -->
