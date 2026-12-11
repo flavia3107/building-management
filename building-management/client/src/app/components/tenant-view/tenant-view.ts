@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { ModalManagment } from '../../../services/modal-managment';
 import { Notification } from '../../../services/notification';
 import { TicketManangement } from '../../../services/ticket-manangement';
 import { UnitManagement } from '../../../services/unit-management';
@@ -7,7 +8,7 @@ import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared
 
 @Component({
   selector: 'app-tenant-view',
-  imports: [],
+  imports: [ReactiveFormsModule],
   templateUrl: './tenant-view.html',
   styleUrl: './tenant-view.scss',
 })
@@ -16,12 +17,15 @@ export class TenantView {
   private _fb = inject(FormBuilder);
   private _unitManager = inject(UnitManagement);
   private _ticketManagement = inject(TicketManangement);
+  private _modalManagement = inject(ModalManagment);
+
   readonly tickets = this._ticketManagement.tickets;
   // Logged-in Tenant Identity (for Tenant Portal view)
   readonly currentTenantId = 'usr_alex';
   readonly currentTenantName = 'Alex Rivera';
   readonly units = this._unitManager.units;
   readonly toastMessage = this._notification.getMessage();
+  readonly showLeasePdfModal = this._modalManagement.getShowLeasePdfModal();
 
   mockPhotoAttached = signal(false);
   // Scoped Data for Logged-in Tenant (Alex Rivera)
@@ -31,6 +35,7 @@ export class TenantView {
   tenantTickets = computed(() =>
     this.tickets().filter(t => t.tenantId === this.currentTenantId)
   );
+
   ticketForm: FormGroup = this._fb.group({
     title: ['', [Validators.required, Validators.minLength(4)]],
     priority: ['MEDIUM', Validators.required],

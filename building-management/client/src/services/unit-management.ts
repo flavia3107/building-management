@@ -23,7 +23,6 @@ export class UnitManagement {
 
   selectedUnitForLease = signal<Unit | null>(null);
 
-
   public updateSelectedUnitForLease(unit: Unit | null) {
     this.selectedUnitForLease.set(unit);
   }
