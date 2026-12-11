@@ -8,11 +8,12 @@ import { NotificationAlert } from '../shared/features/notification-alert/notific
 import { AssignLease } from './components/manager-view/assign-lease/assign-lease';
 import { ManagerView } from './components/manager-view/manager-view';
 import { NavigationBar } from './components/navigation-bar/navigation-bar';
+import { LeaseDetails } from './components/tenant-view/lease-details/lease-details';
 import { TenantView } from './components/tenant-view/tenant-view';
 
 @Component({
   selector: 'app-root',
-  imports: [ManagerView, AssignLease, NavigationBar, NotificationAlert, TenantView],
+  imports: [ManagerView, AssignLease, NavigationBar, NotificationAlert, TenantView, LeaseDetails],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })

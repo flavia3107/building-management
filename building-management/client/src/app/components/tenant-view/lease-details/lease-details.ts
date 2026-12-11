@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ModalManagment } from '../../../../services/modal-managment';
 
 @Component({
   selector: 'app-lease-details',
@@ -6,4 +7,10 @@ import { Component } from '@angular/core';
   templateUrl: './lease-details.html',
   styleUrl: './lease-details.scss',
 })
-export class LeaseDetails {}
+export class LeaseDetails {
+  private _modalManagement = inject(ModalManagment);
+
+  public closeModal() {
+    this._modalManagement.updateShowLease(false);
+  }
+}

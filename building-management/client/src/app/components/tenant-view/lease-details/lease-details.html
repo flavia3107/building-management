@@ -1,1 +1,32 @@
-<p>lease-details works!</p>
+<div class="fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+	<div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl space-y-4">
+		<div class="flex items-center justify-between border-b border-slate-200 pb-3">
+			<div class="flex items-center gap-2">
+				<span class="px-2 py-0.5 text-xs font-mono bg-indigo-100 text-indigo-700 rounded">PDF DOCUMENT</span>
+				<h3 class="font-bold text-slate-900 text-sm">Signed_Lease_Unit_204.pdf</h3>
+			</div>
+			<button type="button" (click)="closeModal()" class="text-slate-400 hover:text-slate-700 p-1 cursor-pointer">
+				✕
+			</button>
+		</div>
+
+		<div
+			class="bg-slate-50 border border-slate-200 rounded-xl p-5 font-serif text-xs text-slate-700 space-y-3 leading-relaxed">
+			<p class="font-bold text-sm text-slate-900 uppercase tracking-wide">Residential Lease Agreement</p>
+			<p><strong>Landlord:</strong> Meridian Heights Property Management LLC</p>
+			<p><strong>Tenant:</strong> Alex Rivera (ID: usr_alex_204)</p>
+			<p><strong>Premises:</strong> Unit 204, Floor 2, 742 Evergreen Terrace</p>
+			<p><strong>Monthly Rent:</strong> $2,150.00 payable on the 1st day of each calendar month.</p>
+			<p class="text-slate-500 italic pt-2 border-t border-slate-200">
+				Digitally signed and stored in S3 bucket: s3://building-management-files/leases/lease_204.pdf
+			</p>
+		</div>
+
+		<div class="flex justify-end">
+			<button type="button" (click)="closeModal()"
+				class="px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">
+				Close Preview
+			</button>
+		</div>
+	</div>
+</div>
