@@ -54,7 +54,7 @@ export class TicketManangement {
   urgentTicketsCount = computed(() => this.tickets().filter(t => t.status !== 'RESOLVED' && t.priority === 'URGENT').length);
 
 
-  public updatePreviewPhoto(ticket: MaintenanceTicket) {
+  public updatePreviewPhoto(ticket: MaintenanceTicket | null) {
     this.previewPhotoModal.set(ticket);
   }
 }

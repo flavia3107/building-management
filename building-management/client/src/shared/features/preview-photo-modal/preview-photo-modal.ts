@@ -1,5 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { TicketManangement } from "../../../services/ticket-manangement";
+import { MaintenanceTicket } from "../../models";
 
 @Component({
   selector: "app-preview-photo-modal",
@@ -9,5 +10,9 @@ import { TicketManangement } from "../../../services/ticket-manangement";
 })
 export class PreviewPhotoModal {
   private _ticketManagement = inject(TicketManangement);
-  readonly previewPhotoModal = this._ticketManagement.previewPhotoModal;
+  readonly ticket = this._ticketManagement.previewPhotoModal;
+
+  public updatePreviewPhoto() {
+    this._ticketManagement.updatePreviewPhoto(null);
+  }
 }
