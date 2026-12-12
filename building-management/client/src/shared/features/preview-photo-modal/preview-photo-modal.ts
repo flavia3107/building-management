@@ -1,6 +1,5 @@
 import { Component, inject } from "@angular/core";
 import { TicketManangement } from "../../../services/ticket-manangement";
-import { MaintenanceTicket } from "../../models";
 
 @Component({
   selector: "app-preview-photo-modal",

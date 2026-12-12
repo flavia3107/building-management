@@ -1,5 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
-import { Authentication } from '../services/authentication';
+import { Component, inject } from '@angular/core';
+import { Authentication } from '../services/authentication/authentication';
 import { ModalManagment } from '../services/modal-managment';
 import { Notification } from '../services/notification';
 import { TicketManangement } from '../services/ticket-manangement';
