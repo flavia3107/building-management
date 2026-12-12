@@ -2,7 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalManagment } from '../../../services/modal/modal-managment';
 import { Notification } from '../../../services/notification/notification';
-import { TicketManangement } from '../../../services/ticket-manangement';
+import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../services/unit-management';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared/models';
 

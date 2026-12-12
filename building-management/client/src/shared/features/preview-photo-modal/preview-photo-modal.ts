@@ -1,5 +1,5 @@
 import { Component, inject } from "@angular/core";
-import { TicketManangement } from "../../../services/ticket-manangement";
+import { TicketManangement } from "../../../services/ticket-management/ticket-manegement";
 
 @Component({
   selector: "app-preview-photo-modal",

@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { MaintenanceTicket } from '../shared/models';
+import { MaintenanceTicket } from '../../shared/models';
 
 @Injectable({
   providedIn: 'root',

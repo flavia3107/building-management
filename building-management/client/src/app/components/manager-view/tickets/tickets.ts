@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
-import { TicketManangement } from '../../../../services/ticket-manangement';
+import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../shared/models';
 
 @Component({

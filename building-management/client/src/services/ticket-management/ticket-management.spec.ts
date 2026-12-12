@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
-import { TicketManangement } from './ticket-manangement';
+import { TicketManangement } from './ticket-manegement';
 
 describe('TicketManangement', () => {
   let service: TicketManangement;

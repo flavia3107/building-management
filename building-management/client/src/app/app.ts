@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Authentication } from '../services/authentication/authentication';
 import { ModalManagment } from '../services/modal/modal-managment';
 import { Notification } from '../services/notification/notification';
-import { TicketManangement } from '../services/ticket-manangement';
+import { TicketManangement } from '../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../services/unit-management';
 import { NotificationAlert } from '../shared/features/notification-alert/notification-alert';
 import { PreviewPhotoModal } from '../shared/features/preview-photo-modal/preview-photo-modal';
