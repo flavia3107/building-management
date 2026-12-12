@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { ModalManagment } from '../../../services/modal-managment';
+import { ModalManagment } from '../../../services/modal/modal-managment';
 import { Notification } from '../../../services/notification';
 import { TicketManangement } from '../../../services/ticket-manangement';
 import { UnitManagement } from '../../../services/unit-management';

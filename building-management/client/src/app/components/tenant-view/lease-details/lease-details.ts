@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { ModalManagment } from '../../../../services/modal-managment';
+import { ModalManagment } from '../../../../services/modal/modal-managment';
 
 @Component({
   selector: 'app-lease-details',
