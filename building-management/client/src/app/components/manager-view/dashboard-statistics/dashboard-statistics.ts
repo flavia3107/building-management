@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
-import { UnitManagement } from '../../../../services/unit-management';
+import { UnitManagement } from '../../../../services/unit-management/unit-management';
 
 @Component({
   selector: 'app-dashboard-statistics',

@@ -1,5 +1,5 @@
 import { computed, Injectable, signal } from '@angular/core';
-import { Unit } from '../shared/models';
+import { Unit } from '../../shared/models';
 
 @Injectable({
   providedIn: 'root',

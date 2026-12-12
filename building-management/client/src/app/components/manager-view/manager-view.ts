@@ -1,6 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
-import { UnitManagement } from '../../../services/unit-management';
+import { UnitManagement } from '../../../services/unit-management/unit-management';
 import { DashboardStatistics } from './dashboard-statistics/dashboard-statistics';
 import { Tickets } from './tickets/tickets';
 import { UnitsDirectory } from './units-directory/units-directory';

@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Notification } from '../../../../services/notification/notification';
-import { UnitManagement } from '../../../../services/unit-management';
+import { UnitManagement } from '../../../../services/unit-management/unit-management';
 import { TenantOption, Unit } from '../../../../shared/models';
 
 @Component({
