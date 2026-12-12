@@ -1,6 +1,6 @@
 import { Component, inject } from "@angular/core";
 import { Authentication } from "../../../services/authentication/authentication";
-import { UserRole } from "../../../shared/models";
+import { UserRole } from "../../../shared/configs/models";
 
 @Component({
   selector: "app-navigation-bar",

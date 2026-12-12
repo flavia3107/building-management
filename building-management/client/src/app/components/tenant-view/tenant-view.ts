@@ -4,7 +4,7 @@ import { ModalManagment } from '../../../services/modal/modal-managment';
 import { Notification } from '../../../services/notification/notification';
 import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../services/unit-management/unit-management';
-import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared/models';
+import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared/configs/models';
 
 @Component({
   selector: 'app-tenant-view',

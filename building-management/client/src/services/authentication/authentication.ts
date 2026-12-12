@@ -1,5 +1,5 @@
 import { Injectable, signal } from "@angular/core";
-import { UserRole } from "../../shared/models";
+import { UserRole } from "../../shared/configs/models";
 
 @Injectable({
   providedIn: "root",

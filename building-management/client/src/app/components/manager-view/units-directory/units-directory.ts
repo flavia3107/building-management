@@ -1,7 +1,7 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
-import { Unit, UnitStatus } from '../../../../shared/models';
+import { Unit, UnitStatus } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-units-directory',
