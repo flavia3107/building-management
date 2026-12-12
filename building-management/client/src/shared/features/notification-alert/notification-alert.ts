@@ -1,5 +1,5 @@
 import { Component, inject } from "@angular/core";
-import { Notification } from "../../../services/notification";
+import { Notification } from "../../../services/notification/notification";
 
 @Component({
   selector: "app-notification-alert",
