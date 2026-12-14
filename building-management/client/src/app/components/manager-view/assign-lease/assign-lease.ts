@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Notification } from '../../../../services/notification/notification';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
-import { TenantOption, Unit } from '../../../../shared/configs/models';
+import { TenantOption } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-assign-lease',
@@ -32,9 +32,8 @@ export class AssignLease {
   });
 
 
-
-  public updateUnit(unit: Unit | null) {
-    this._unitManager.updateSelectedUnitForLease(unit);
+  public updateUnit() {
+    this._unitManager.updateSelectedUnitForLease(null);
   }
 
   confirmAssignLease(): void {
