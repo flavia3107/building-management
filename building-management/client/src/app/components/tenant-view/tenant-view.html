@@ -75,72 +75,7 @@
 	<!-- Two-Column Layout: Submit Request Form + Tenant Ticket History -->
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 		<!-- Submit Maintenance Request Form -->
-		<section class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
-			<h2 class="text-lg font-bold text-slate-900">Submit Maintenance Request</h2>
-			<p class="text-xs text-slate-500 mt-1">Tickets immediately appear in the Building Manager triage queue.</p>
-
-			<form [formGroup]="ticketForm" (ngSubmit)="submitTenantTicket()" class="mt-5 space-y-4">
-				<div>
-					<label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Issue
-						Title</label>
-					<input type="text" formControlName="title" placeholder="e.g., Kitchen sink faucet dripping"
-						class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-				</div>
-
-				<div>
-					<label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Priority
-						Level</label>
-					<select formControlName="priority"
-						class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-						<option value="LOW">LOW — Minor inconvenience</option>
-						<option value="MEDIUM">MEDIUM — Standard repair</option>
-						<option value="HIGH">HIGH — Affects daily living</option>
-						<option value="URGENT">URGENT — Water leak / safety hazard</option>
-					</select>
-				</div>
-
-				<div>
-					<label
-						class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Description</label>
-					<textarea rows="3" formControlName="description"
-						placeholder="Describe the location and details of the issue..."
-						class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-				</div>
-
-				<!-- Mock Pre-signed File Upload -->
-				<div>
-					<label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Photo
-						Attachment
-						(Optional)</label>
-					<button type="button" (click)="toggleMockPhotoAttachment()"
-						[class]="mockPhotoAttached()
-				  ? 'w-full p-3 rounded-lg border border-indigo-300 bg-indigo-50 text-indigo-700 text-xs font-semibold flex items-center justify-between cursor-pointer'
-				  : 'w-full p-3 rounded-lg border border-dashed border-slate-300 hover:border-indigo-400 text-slate-600 text-xs font-medium flex items-center justify-center gap-2 cursor-pointer'">
-						@if (mockPhotoAttached()) {
-						<span class="flex items-center gap-2">
-							<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-								<path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-							</svg>
-							<span>issue_photo_204.jpg (Attached via S3 Pre-signed URL)</span>
-						</span>
-						<span class="underline">Remove</span>
-						} @else {
-						<svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2"
-							viewBox="0 0 24 24">
-							<path stroke-linecap="round" stroke-linejoin="round"
-								d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-						</svg>
-						<span>Click to attach photo evidence (.jpg / .png)</span>
-						}
-					</button>
-				</div>
-
-				<button type="submit" [disabled]="ticketForm.invalid"
-					class="w-full py-2.5 px-4 rounded-lg bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-xs cursor-pointer">
-					Submit Maintenance Ticket
-				</button>
-			</form>
-		</section>
+		<app-maintenance-request />
 
 		<!-- Tenant Tickets List -->
 		<section class="lg:col-span-7 space-y-4">

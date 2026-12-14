@@ -5,10 +5,11 @@ import { Notification } from '../../../services/notification/notification';
 import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../services/unit-management/unit-management';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared/configs/models';
+import { MaintenanceRequest } from './maintenance-request/maintenance-request';
 
 @Component({
   selector: 'app-tenant-view',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MaintenanceRequest],
   templateUrl: './tenant-view.html',
   styleUrl: './tenant-view.scss',
 })
