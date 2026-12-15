@@ -4,7 +4,6 @@ import { UserRole } from "../../../shared/configs/models";
 
 @Component({
   selector: "app-navigation-bar",
-  imports: [],
   templateUrl: "./navigation-bar.html",
   styleUrl: "./navigation-bar.scss",
 })
@@ -15,5 +14,4 @@ export class NavigationBar {
   public setRole(role: UserRole) {
     this._auth.setRole(role);
   }
-
 }

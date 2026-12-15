@@ -3,7 +3,6 @@ import { ModalManagment } from '../../../../services/modal/modal-managment';
 
 @Component({
   selector: 'app-lease-details',
-  imports: [],
   templateUrl: './lease-details.html',
   styleUrl: './lease-details.scss',
 })

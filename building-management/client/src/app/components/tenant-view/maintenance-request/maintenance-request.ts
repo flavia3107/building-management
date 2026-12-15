@@ -28,7 +28,6 @@ export class MaintenanceRequest {
     description: ['', [Validators.required, Validators.minLength(8)]]
   });
 
-
   toggleMockPhotoAttachment(): void {
     this.mockPhotoAttached.update(v => !v);
   }
