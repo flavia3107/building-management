@@ -80,43 +80,7 @@
 		</section>
 		<!-- Tenant Tickets List -->
 		<section class="lg:col-span-7 space-y-4">
-			<div class="flex items-center justify-between">
-				<h2 class="text-lg font-bold text-slate-900">My Maintenance Tickets ({{ tenantTickets().length }})</h2>
-				<span class="text-xs text-slate-500">Live status synced with Manager</span>
-			</div>
-
-			@for (ticket of tenantTickets(); track ticket.id) {
-			<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
-				<div class="flex items-center justify-between gap-2 flex-wrap">
-					<div class="flex items-center gap-2">
-						<span [class]="getPriorityBadgeClass(ticket.priority)">{{ ticket.priority }}</span>
-						<span class="text-xs text-slate-400">{{ ticket.createdAt }}</span>
-					</div>
-					<span [class]="getTicketStatusPillClass(ticket.status)">
-						{{ ticket.status }}
-					</span>
-				</div>
-
-				<div>
-					<h3 class="font-bold text-slate-900 text-base">{{ ticket.title }}</h3>
-					<p class="text-sm text-slate-600 mt-1">{{ ticket.description }}</p>
-				</div>
-
-				@if (ticket.hasPhoto) {
-				<div class="pt-2 flex items-center gap-2 text-xs text-indigo-600 font-medium">
-					<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-						<path stroke-linecap="round" stroke-linejoin="round"
-							d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
-					</svg>
-					<span>{{ ticket.photoLabel || 'Attached Photo' }}</span>
-				</div>
-				}
-			</div>
-			} @empty {
-			<div class="bg-white rounded-xl border border-slate-200 p-8 text-center text-slate-500 text-sm">
-				You haven't submitted any maintenance requests yet.
-			</div>
-			}
+			<app-maintenance-tickets />
 		</section>
 	</div>
 </div>
