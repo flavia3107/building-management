@@ -5,7 +5,6 @@ import { TicketPriority, TicketStatus } from '../../../../shared/configs/models'
 
 @Component({
   selector: 'app-maintenance-tickets',
-  imports: [],
   templateUrl: './maintenance-tickets.html',
   styleUrl: './maintenance-tickets.scss',
 })
