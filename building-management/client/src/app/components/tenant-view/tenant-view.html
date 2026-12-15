@@ -75,8 +75,9 @@
 	<!-- Two-Column Layout: Submit Request Form + Tenant Ticket History -->
 	<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 		<!-- Submit Maintenance Request Form -->
-		<app-maintenance-request />
-
+		<section class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-6 shadow-xs">
+			<app-maintenance-request />
+		</section>
 		<!-- Tenant Tickets List -->
 		<section class="lg:col-span-7 space-y-4">
 			<div class="flex items-center justify-between">
