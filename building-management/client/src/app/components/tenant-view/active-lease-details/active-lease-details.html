@@ -8,7 +8,7 @@
 			</span>
 			<span class="text-xs text-indigo-200 font-mono">LEASE-2026-204</span>
 		</div>
-		<h2 class="text-2xl font-bold mt-2">Apartment {{ leaseUnit.unitNumber }} · Floor {{ leaseUnit.floor }}
+		<h2 class="text-2xl font-bold mt-2">Apartment {{ leaseUnit()?.unitNumber }} · Floor {{ leaseUnit()?.floor }}
 		</h2>
 	</div>
 
@@ -25,7 +25,7 @@
 <div class="p-6 grid grid-cols-1 sm:grid-cols-3 gap-6">
 	<div>
 		<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Monthly Rent</span>
-		<span class="text-xl font-bold text-slate-900 mt-1 block">\${{ leaseUnit.monthlyRent.toLocaleString() }}
+		<span class="text-xl font-bold text-slate-900 mt-1 block">\${{ leaseUnit()?.monthlyRent?.toLocaleString() }}
 			/
 			mo</span>
 		<span class="text-xs text-slate-500">Due on the 1st of each month</span>
@@ -33,13 +33,13 @@
 	<div>
 		<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Lease Start
 			Date</span>
-		<span class="text-xl font-bold text-slate-900 mt-1 block font-mono">{{ leaseUnit.leaseStart }}</span>
+		<span class="text-xl font-bold text-slate-900 mt-1 block font-mono">{{ leaseUnit()?.leaseStart }}</span>
 		<span class="text-xs text-slate-500">12-month fixed term</span>
 	</div>
 	<div>
 		<span class="text-xs font-semibold uppercase tracking-wider text-slate-400 block">Lease
 			Expiration</span>
-		<span class="text-xl font-bold text-slate-900 mt-1 block font-mono">{{ leaseUnit.leaseEnd }}</span>
+		<span class="text-xl font-bold text-slate-900 mt-1 block font-mono">{{ leaseUnit()?.leaseEnd }}</span>
 		<span class="text-xs text-emerald-600 font-medium">Auto-renewal eligible</span>
 	</div>
 </div>
