@@ -5,7 +5,6 @@ import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../sha
 
 @Component({
   selector: 'app-tickets',
-  imports: [],
   templateUrl: './tickets.html',
   styleUrl: './tickets.scss',
 })

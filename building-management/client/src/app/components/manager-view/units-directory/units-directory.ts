@@ -5,7 +5,6 @@ import { Unit, UnitStatus } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-units-directory',
-  imports: [],
   templateUrl: './units-directory.html',
   styleUrl: './units-directory.scss',
 })

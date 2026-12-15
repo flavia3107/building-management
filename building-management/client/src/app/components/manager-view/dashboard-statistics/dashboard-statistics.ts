@@ -4,7 +4,6 @@ import { UnitManagement } from '../../../../services/unit-management/unit-manage
 
 @Component({
   selector: 'app-dashboard-statistics',
-  imports: [],
   templateUrl: './dashboard-statistics.html',
   styleUrl: './dashboard-statistics.scss',
 })
