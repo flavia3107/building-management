@@ -4,12 +4,13 @@ import { Notification } from '../../../services/notification/notification';
 import { TenantManagement } from '../../../services/tenant-management/tenant-management';
 import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../services/unit-management/unit-management';
+import { ActiveLeaseDetails } from './active-lease-details/active-lease-details';
 import { MaintenanceRequest } from './maintenance-request/maintenance-request';
 import { MaintenanceTickets } from './maintenance-tickets/maintenance-tickets';
 
 @Component({
   selector: 'app-tenant-view',
-  imports: [MaintenanceRequest, MaintenanceTickets],
+  imports: [MaintenanceRequest, MaintenanceTickets, ActiveLeaseDetails],
   templateUrl: './tenant-view.html',
   styleUrl: './tenant-view.scss',
 })
