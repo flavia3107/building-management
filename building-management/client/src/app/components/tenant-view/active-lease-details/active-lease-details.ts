@@ -6,4 +6,6 @@ import { Component } from "@angular/core";
   templateUrl: "./active-lease-details.html",
   styleUrl: "./active-lease-details.scss",
 })
-export class ActiveLeaseDetails {}
+export class ActiveLeaseDetails {
+
+}
