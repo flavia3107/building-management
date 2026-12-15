@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ModalManagment } from '../../../services/modal/modal-managment';
 import { Notification } from '../../../services/notification/notification';
+import { TenantManagement } from '../../../services/tenant-management/tenant-management';
 import { TicketManangement } from '../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../services/unit-management/unit-management';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../shared/configs/models';
@@ -15,66 +16,29 @@ import { MaintenanceRequest } from './maintenance-request/maintenance-request';
 })
 export class TenantView {
   private _notification = inject(Notification)
-  private _fb = inject(FormBuilder);
   private _unitManager = inject(UnitManagement);
   private _ticketManagement = inject(TicketManangement);
   private _modalManagement = inject(ModalManagment);
+  private _tenantManagement = inject(TenantManagement);
 
   readonly tickets = this._ticketManagement.tickets;
   // Logged-in Tenant Identity (for Tenant Portal view)
-  readonly currentTenantId = 'usr_alex';
-  readonly currentTenantName = 'Alex Rivera';
+
   readonly units = this._unitManager.units;
   readonly toastMessage = this._notification.getMessage();
   readonly showLeasePdfModal = this._modalManagement.getShowLeasePdfModal();
 
-  mockPhotoAttached = signal(false);
   // Scoped Data for Logged-in Tenant (Alex Rivera)
   tenantActiveUnit = computed(() =>
-    this.units().find((u) => u.tenantId === this.currentTenantId && u.status === 'OCCUPIED') || null
+    this.units().find((u) => u.tenantId === this._tenantManagement.currentTenantId && u.status === 'OCCUPIED') || null
   );
   tenantTickets = computed(() =>
-    this.tickets().filter(t => t.tenantId === this.currentTenantId)
+    this.tickets().filter(t => t.tenantId === this._tenantManagement.currentTenantId)
   );
 
-  ticketForm: FormGroup = this._fb.group({
-    title: ['', [Validators.required, Validators.minLength(4)]],
-    priority: ['MEDIUM', Validators.required],
-    description: ['', [Validators.required, Validators.minLength(8)]]
-  });
 
 
 
-  submitTenantTicket(): void {
-    if (this.ticketForm.invalid) return;
-
-    const { title, priority, description } = this.ticketForm.value;
-    const activeUnit = this.tenantActiveUnit();
-
-    const newTicket: MaintenanceTicket = {
-      id: `t_${Date.now()}`,
-      unitId: activeUnit ? activeUnit.id : 'u4',
-      unitNumber: activeUnit ? activeUnit.unitNumber : '204',
-      tenantId: this.currentTenantId,
-      tenantName: this.currentTenantName,
-      title,
-      description,
-      priority: priority as TicketPriority,
-      status: 'OPEN',
-      createdAt: 'Just now',
-      hasPhoto: this.mockPhotoAttached(),
-      photoLabel: this.mockPhotoAttached() ? 'issue_photo_204.jpg' : undefined
-    };
-
-    this.tickets.update(list => [newTicket, ...list]);
-    this.ticketForm.reset({ title: '', priority: 'MEDIUM', description: '' });
-    this.mockPhotoAttached.set(false);
-    this._notification.triggerToast('Maintenance request submitted! Switch to Manager View to triage it.');
-  }
-
-  toggleMockPhotoAttachment(): void {
-    this.mockPhotoAttached.update(v => !v);
-  }
 
   getTicketStatusPillClass(status: TicketStatus): string {
     switch (status) {
