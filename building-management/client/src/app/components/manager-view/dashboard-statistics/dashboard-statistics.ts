@@ -10,7 +10,6 @@ import { UnitManagement } from '../../../../services/unit-management/unit-manage
 export class DashboardStatistics {
   private _ticketManagement = inject(TicketManangement);
   private _unitManagment = inject(UnitManagement);
-
   readonly tickets = this._ticketManagement.tickets;
   readonly openTicketsCount = this._ticketManagement.openTicketsCount;
   readonly urgentTicketsCount = this._ticketManagement.urgentTicketsCount;
@@ -19,4 +18,12 @@ export class DashboardStatistics {
   readonly occupiedCount = this._unitManagment.occupiedCount;
   readonly occupancyRate = this._unitManagment.occupancyRate;
   readonly vacantCount = this._unitManagment.vacantCount;
+
+  readonly kpi_values = {
+    units: { value: this.totalUnits, description: this.vacantCount },
+    rate: { value: this.occupancyRate, description: this.occupiedCount() / this.totalUnits() },
+    revenue: { value: 6000 },//RENT VALUE
+    tickets: { value: this.openTicketsCount, description: this.urgentTicketsCount }
+  }
+
 }
