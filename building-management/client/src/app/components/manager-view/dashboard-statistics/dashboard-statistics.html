@@ -1,5 +1,4 @@
 <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-	<!-- Total Units -->
 	@for(kpi of kpi_values() | keyvalue; track $index){
 	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
@@ -18,10 +17,9 @@
 		</div>
 	</div>
 	}
+	<!-- 
 
-
-	<!-- Occupancy Rate -->
-	<!-- <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
 			<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Occupancy Rate</span>
 			<span class="p-2 rounded-lg bg-emerald-50 text-emerald-600">
@@ -35,10 +33,9 @@
 			<span class="text-3xl font-bold text-slate-900">{{ occupancyRate() }}%</span>
 			<span class="text-xs text-emerald-600 font-medium">{{ occupiedCount() }}/{{ totalUnits() }} occupied</span>
 		</div>
-	</div> -->
+	</div>
 
-	<!-- Monthly Rent Revenue -->
-	<!-- <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
 			<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Monthly Revenue</span>
 			<span class="p-2 rounded-lg bg-indigo-50 text-indigo-600">
@@ -52,10 +49,9 @@
 			<span class="text-3xl font-bold text-slate-900">\${{ monthlyRevenue().toLocaleString() }}</span>
 			<span class="text-xs text-slate-500 font-medium">/ month</span>
 		</div>
-	</div> -->
+	</div>
 
-	<!-- Open Maintenance Tickets -->
-	<!-- <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
+	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
 			<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Open Tickets</span>
 			<span class="p-2 rounded-lg bg-amber-50 text-amber-600">
@@ -69,5 +65,5 @@
 			<span class="text-3xl font-bold text-slate-900">{{ openTicketsCount() }}</span>
 			<span class="text-xs text-amber-700 font-medium">{{ urgentTicketsCount() }} urgent</span>
 		</div>
-	</div> -->
-</section>
+	</div>
+</section> -->

@@ -24,7 +24,7 @@ export class DashboardStatistics {
   readonly kpiConfig = KPIs;
   readonly kpi_values = computed(() => ({
     units: { value: this.totalUnits(), description: this.vacantCount() },
-    rate: { value: this.occupancyRate(), description: `${this.occupiedCount()} / ${this.totalUnits()}` },
+    rate: { value: `${this.occupancyRate()}%`, description: `${this.occupiedCount()} / ${this.totalUnits()}` },
     revenue: { value: 6000, description: '' },//RENT VALUE
     tickets: { value: this.openTicketsCount(), description: this.urgentTicketsCount() }
   }))
