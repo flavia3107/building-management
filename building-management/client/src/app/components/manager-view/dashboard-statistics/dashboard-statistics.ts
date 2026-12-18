@@ -2,7 +2,7 @@ import { KeyValuePipe, NgClass } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
-import { KPIs } from '../../../../shared/configs/constants-config';
+import { KPIs, KPI_ORDER } from '../../../../shared/configs/constants-config';
 
 @Component({
   selector: 'app-dashboard-statistics',
@@ -22,11 +22,12 @@ export class DashboardStatistics {
   readonly occupancyRate = this._unitManagment.occupancyRate;
   readonly vacantCount = this._unitManagment.vacantCount;
   readonly kpiConfig = KPIs;
+  readonly order = KPI_ORDER;
+
   readonly kpi_values = computed(() => ({
     units: { value: this.totalUnits(), description: this.vacantCount() },
     rate: { value: `${this.occupancyRate()}%`, description: `${this.occupiedCount()} / ${this.totalUnits()}` },
     revenue: { value: 6000, description: '' },//RENT VALUE
     tickets: { value: this.openTicketsCount(), description: this.urgentTicketsCount() }
-  }))
-
+  }));
 }

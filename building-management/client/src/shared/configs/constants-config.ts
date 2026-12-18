@@ -1,3 +1,10 @@
+export const KPI_ORDER: ('units' | 'rate' | 'revenue' | 'tickets')[] = [
+	'units',
+	'rate',
+	'revenue',
+	'tickets',
+];
+
 export const KPIs: { [key: string]: any } = {
 	units: {
 		label: "Total Units",

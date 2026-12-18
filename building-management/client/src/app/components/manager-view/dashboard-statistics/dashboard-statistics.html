@@ -1,19 +1,19 @@
 <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-	@for(kpi of kpi_values() | keyvalue; track $index){
+	@let kpi = kpi_values();
+	@for(el of order; track $index){
 	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
-			<span
-				class="text-xs font-semibold uppercase tracking-wider text-slate-500">{{kpiConfig[kpi.key].label}}</span>
-			<span class="p-2 rounded-lg" [ngClass]="kpiConfig[kpi.key].iconColors">
+			<span class="text-xs font-semibold uppercase tracking-wider text-slate-500">{{kpiConfig[el].label}}</span>
+			<span class="p-2 rounded-lg" [ngClass]="kpiConfig[el].iconColors">
 				<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-					<path stroke-linecap="round" stroke-linejoin="round" [attr.d]="kpiConfig[kpi.key].icon" />
+					<path stroke-linecap="round" stroke-linejoin="round" [attr.d]="kpiConfig[el].icon" />
 				</svg>
 			</span>
 		</div>
 		<div class="mt-3 flex items-baseline gap-2">
-			<span class="text-3xl font-bold text-slate-900">{{kpi.value.value }}</span>
-			<span class="text-xs font-medium" [ngClass]="kpiConfig[kpi.key].textColor">{{kpi.value.description }}
-				{{kpiConfig[kpi.key].extraDescription }}</span>
+			<span class="text-3xl font-bold text-slate-900">{{kpi[el].value }}</span>
+			<span class="text-xs font-medium" [ngClass]="kpiConfig[el].textColor">{{kpi[el].description }}
+				{{kpiConfig[el].extraDescription }}</span>
 		</div>
 	</div>
 	}
