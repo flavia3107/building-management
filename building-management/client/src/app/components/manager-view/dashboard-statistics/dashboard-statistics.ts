@@ -1,11 +1,14 @@
+import { KeyValuePipe, NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
+import { KPIs } from '../../../../shared/configs/constants-config';
 
 @Component({
   selector: 'app-dashboard-statistics',
   templateUrl: './dashboard-statistics.html',
   styleUrl: './dashboard-statistics.scss',
+  imports: [KeyValuePipe, NgClass]
 })
 export class DashboardStatistics {
   private _ticketManagement = inject(TicketManangement);
@@ -18,7 +21,7 @@ export class DashboardStatistics {
   readonly occupiedCount = this._unitManagment.occupiedCount;
   readonly occupancyRate = this._unitManagment.occupancyRate;
   readonly vacantCount = this._unitManagment.vacantCount;
-
+  readonly kpiConfig = KPIs;
   readonly kpi_values = {
     units: { value: this.totalUnits, description: this.vacantCount },
     rate: { value: this.occupancyRate, description: this.occupiedCount() / this.totalUnits() },
