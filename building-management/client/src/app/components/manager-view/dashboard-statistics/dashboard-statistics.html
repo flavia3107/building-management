@@ -1,6 +1,6 @@
 <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 	<!-- Total Units -->
-	@for(kpi of kpi_values | keyvalue; track $index){
+	@for(kpi of kpi_values() | keyvalue; track $index){
 	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs">
 		<div class="flex items-center justify-between">
 			<span
@@ -12,7 +12,7 @@
 			</span>
 		</div>
 		<div class="mt-3 flex items-baseline gap-2">
-			<span class="text-3xl font-bold text-slate-900">{{ totalUnits() }}</span>
+			<span class="text-3xl font-bold text-slate-900">{{kpi.value.value }}</span>
 			<span class="text-xs text-slate-500 font-medium">{{ vacantCount() }} vacant</span>
 		</div>
 	</div>
