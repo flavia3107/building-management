@@ -1,4 +1,4 @@
-import { KeyValuePipe, NgClass } from '@angular/common';
+import { NgClass } from '@angular/common';
 import { Component, computed, inject } from '@angular/core';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
@@ -8,7 +8,7 @@ import { KPIs, KPI_ORDER } from '../../../../shared/configs/constants-config';
   selector: 'app-dashboard-statistics',
   templateUrl: './dashboard-statistics.html',
   styleUrl: './dashboard-statistics.scss',
-  imports: [KeyValuePipe, NgClass]
+  imports: [NgClass]
 })
 export class DashboardStatistics {
   private _ticketManagement = inject(TicketManangement);
