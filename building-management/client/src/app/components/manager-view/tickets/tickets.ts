@@ -2,8 +2,8 @@ import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
-import { STATUS_CLASSES } from '../../../../shared/configs/constants-config';
-import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../shared/configs/models';
+import { PRIORITY_CLASSES, STATUS_CLASSES } from '../../../../shared/configs/constants-config';
+import { MaintenanceTicket, TicketStatus } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-tickets',
@@ -16,6 +16,7 @@ export class Tickets {
   private _notification = inject(Notification);
   readonly tickets = this._ticketManangement.tickets;
   readonly classes = STATUS_CLASSES;
+  readonly priorityClasses = PRIORITY_CLASSES;
 
   public updateTicket(ticket: MaintenanceTicket) {
     this._ticketManangement.updatePreviewPhoto(ticket)
@@ -27,18 +28,5 @@ export class Tickets {
       list.map(t => (t.id === ticketId ? { ...t, status: newStatus } : t))
     );
     this._notification.triggerToast(`Ticket status updated to ${newStatus}`);
-  }
-
-  getPriorityBadgeClass(priority: TicketPriority): string {
-    switch (priority) {
-      case 'URGENT':
-        return 'px-2 py-0.5 rounded text-xs font-bold bg-rose-100 text-rose-700';
-      case 'HIGH':
-        return 'px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-700';
-      case 'MEDIUM':
-        return 'px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700';
-      case 'LOW':
-        return 'px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600';
-    }
   }
 }
