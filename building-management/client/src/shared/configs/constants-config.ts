@@ -38,14 +38,14 @@ export const KPIs: { [key: string]: any } = {
 }
 
 export const STATUS_CLASSES = {
-	'OPEN': 'border-rose-200 bg-rose-50 text-rose-700 focus:outline-none cursor-pointer',
-	'IN_PROGRESS': 'border-amber-200 bg-amber-50 text-amber-700 focus:outline-none cursor-pointer',
-	'RESOLVED': 'border-emerald-200 bg-emerald-50 text-emerald-700 focus:outline-none cursor-pointer'
+	'OPEN': 'border-rose-200 bg-rose-50 text-rose-700 ',
+	'IN_PROGRESS': 'border-amber-200 bg-amber-50 text-amber-700 ',
+	'RESOLVED': 'border-emerald-200 bg-emerald-50 text-emerald-700 '
 };
 
 export const PRIORITY_CLASSES = {
-	'URGENT': ' bg-rose-100 text-rose-700',
-	'HIGH': 'px-2 py-0.5 rounded text-xs font-bold bg-orange-100 text-orange-700',
-	'MEDIUM': 'px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-700',
-	'LOW': 'px-2 py-0.5 rounded text-xs font-bold bg-slate-100 text-slate-600',
+	'URGENT': 'bg-rose-100 text-rose-700',
+	'HIGH': 'bg-orange-100 text-orange-700',
+	'MEDIUM': 'bg-amber-100 text-amber-700',
+	'LOW': 'bg-slate-100 text-slate-600',
 }
