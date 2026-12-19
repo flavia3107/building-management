@@ -49,3 +49,9 @@ export const PRIORITY_CLASSES = {
 	'MEDIUM': 'bg-amber-100 text-amber-700',
 	'LOW': 'bg-slate-100 text-slate-600',
 }
+
+export const UNIT_STATUS_CLASSES = {
+	'OCCUPIED': 'bg-emerald-50 text-emerald-700 border border-emerald-200',
+	'VACANT': 'bg-indigo-50 text-indigo-700 border border-indigo-200',
+	'MAINTENANCE': 'bg-amber-50 text-amber-700 border border-amber-200',
+}

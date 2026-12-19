@@ -46,7 +46,8 @@
 					<td class="py-4 px-4 text-slate-600">Floor {{ unit.floor }}</td>
 					<td class="py-4 px-4 font-medium text-slate-900">\${{ unit.monthlyRent.toLocaleString() }}</td>
 					<td class="py-4 px-4">
-						<span [class]="getUnitStatusBadgeClass(unit.status)">
+						<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold"
+							[class]="unitStatus[unit.status]">
 							{{ unit.status }}
 						</span>
 					</td>

@@ -1,6 +1,7 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
+import { UNIT_STATUS_CLASSES } from '../../../../shared/configs/constants-config';
 import { Unit, UnitStatus } from '../../../../shared/configs/models';
 
 @Component({
@@ -13,6 +14,8 @@ export class UnitsDirectory {
   private _notification = inject(Notification)
 
   readonly units = this._unitManagment.units;
+  readonly unitStatus = UNIT_STATUS_CLASSES;
+
   unitSearch = signal('');
   unitStatusFilter = signal<string>('ALL');
   openModal = output<Unit>();
@@ -58,17 +61,6 @@ export class UnitsDirectory {
 
   openAssignModal(unit: Unit): void {
     this._unitManagment.updateSelectedUnitForLease(unit);
-  }
-
-  getUnitStatusBadgeClass(status: UnitStatus): string {
-    switch (status) {
-      case 'OCCUPIED':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-      case 'VACANT':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200';
-      case 'MAINTENANCE':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-    }
   }
 
   onSearchInput(event: Event): void {
