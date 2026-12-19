@@ -1,31 +1,24 @@
+import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
+import { STATUS_CLASSES } from '../../../../shared/configs/constants-config';
 import { MaintenanceTicket, TicketPriority, TicketStatus } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-tickets',
   templateUrl: './tickets.html',
   styleUrl: './tickets.scss',
+  imports: [NgClass]
 })
 export class Tickets {
   private _ticketManangement = inject(TicketManangement);
   private _notification = inject(Notification);
   readonly tickets = this._ticketManangement.tickets;
+  readonly classes = STATUS_CLASSES;
 
   public updateTicket(ticket: MaintenanceTicket) {
     this._ticketManangement.updatePreviewPhoto(ticket)
-  }
-
-  public getTicketStatusSelectClass(status: TicketStatus): string {
-    switch (status) {
-      case 'OPEN':
-        return 'text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-rose-200 bg-rose-50 text-rose-700 focus:outline-none cursor-pointer';
-      case 'IN_PROGRESS':
-        return 'text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-amber-200 bg-amber-50 text-amber-700 focus:outline-none cursor-pointer';
-      case 'RESOLVED':
-        return 'text-xs font-semibold rounded-lg px-2.5 py-1.5 border border-emerald-200 bg-emerald-50 text-emerald-700 focus:outline-none cursor-pointer';
-    }
   }
 
   updateTicketStatus(ticketId: string, event: Event): void {

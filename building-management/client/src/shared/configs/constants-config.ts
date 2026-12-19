@@ -36,3 +36,9 @@ export const KPIs: { [key: string]: any } = {
 		iconColors: 'bg-amber-50 text-amber-600'
 	}
 }
+
+export const STATUS_CLASSES = {
+	'OPEN': 'border-rose-200 bg-rose-50 text-rose-700 focus:outline-none cursor-pointer',
+	'IN_PROGRESS': 'border-amber-200 bg-amber-50 text-amber-700 focus:outline-none cursor-pointer',
+	'RESOLVED': 'border-emerald-200 bg-emerald-50 text-emerald-700 focus:outline-none cursor-pointer'
+}
