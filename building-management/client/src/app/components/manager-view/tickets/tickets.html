@@ -15,7 +15,7 @@
 				<!-- Live Status Selector -->
 				<select [value]="ticket.status" (change)="updateTicketStatus(ticket.id, $event)"
 					class="text-xs font-semibold rounded-lg px-2.5 py-1.5 border focus:outline-none cursor-pointer"
-					aria-label="Update Ticket Status" [ngClass]="classes[ticket.status]">
+					aria-label="Update Ticket Status" [class]="classes[ticket.status]">
 					<option value="OPEN">OPEN</option>
 					<option value="IN_PROGRESS">IN_PROGRESS</option>
 					<option value="RESOLVED">RESOLVED</option>

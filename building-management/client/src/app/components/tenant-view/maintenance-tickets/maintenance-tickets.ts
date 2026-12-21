@@ -2,7 +2,6 @@ import { Component, computed, inject } from '@angular/core';
 import { TenantManagement } from '../../../../services/tenant-management/tenant-management';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
 import { PRIORITY_CLASSES, STATUS_CLASSES } from '../../../../shared/configs/constants-config';
-import { TicketPriority, TicketStatus } from '../../../../shared/configs/models';
 
 @Component({
   selector: 'app-maintenance-tickets',

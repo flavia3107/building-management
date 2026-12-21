@@ -1,4 +1,3 @@
-import { NgClass } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { Notification } from '../../../../services/notification/notification';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
@@ -9,7 +8,6 @@ import { MaintenanceTicket, TicketStatus } from '../../../../shared/configs/mode
   selector: 'app-tickets',
   templateUrl: './tickets.html',
   styleUrl: './tickets.scss',
-  imports: [NgClass]
 })
 export class Tickets {
   private _ticketManangement = inject(TicketManangement);
