@@ -3,7 +3,6 @@ import { TicketManangement } from "../../../services/ticket-management/ticket-ma
 
 @Component({
   selector: "app-preview-photo-modal",
-  imports: [],
   templateUrl: "./preview-photo-modal.html",
   styleUrl: "./preview-photo-modal.scss",
 })

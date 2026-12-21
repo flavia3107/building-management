@@ -1,8 +1,6 @@
 <div class="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased">
-  <!-- Top Navigation Bar -->
   <app-navigation-bar />
 
-  <!-- Toast Notification Banner -->
   @if (toastMessage()) {
   <app-notification-alert />
   }
@@ -10,10 +8,8 @@
   <!-- Main Workspace -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
     @if (currentRole() === 'MANAGER') {
-    <!-- ==================== MANAGER DASHBOARD ==================== -->
     <app-manager-view />
     } @else {
-    <!-- ==================== TENANT PORTAL ==================== -->
     <app-tenant-view />
     }
   </main>
@@ -33,7 +29,3 @@
   <app-preview-photo-modal />
   }
 </div>
-
-<!-- to do: code clean up + refactor -->
-<!-- to do: convert functionalites/views into components -->
-<!-- to do: update get color logic -->
