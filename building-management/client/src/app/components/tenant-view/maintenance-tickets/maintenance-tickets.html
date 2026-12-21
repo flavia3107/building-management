@@ -11,7 +11,8 @@
 				<span [class]="getPriorityBadgeClass(ticket.priority)">{{ ticket.priority }}</span>
 				<span class="text-xs text-slate-400">{{ ticket.createdAt }}</span>
 			</div>
-			<span [class]="getTicketStatusPillClass(ticket.status)">
+			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"
+				[class]="statusClass[ticket.status]">
 				{{ ticket.status }}
 			</span>
 		</div>

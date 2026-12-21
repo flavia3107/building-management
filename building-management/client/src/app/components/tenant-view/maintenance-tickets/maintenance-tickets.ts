@@ -1,6 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { TenantManagement } from '../../../../services/tenant-management/tenant-management';
 import { TicketManangement } from '../../../../services/ticket-management/ticket-manegement';
+import { STATUS_CLASSES } from '../../../../shared/configs/constants-config';
 import { TicketPriority, TicketStatus } from '../../../../shared/configs/models';
 
 @Component({
@@ -13,21 +14,12 @@ export class MaintenanceTickets {
   private _tenantManagement = inject(TenantManagement);
 
   readonly tickets = this._ticketManagement.tickets;
+  readonly statusClass = STATUS_CLASSES;
 
   tenantTickets = computed(() =>
     this.tickets().filter(t => t.tenantId === this._tenantManagement.currentTenantId)
   );
 
-  getTicketStatusPillClass(status: TicketStatus): string {
-    switch (status) {
-      case 'OPEN':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200';
-      case 'IN_PROGRESS':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
-      case 'RESOLVED':
-        return 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
-    }
-  }
 
   getPriorityBadgeClass(priority: TicketPriority): string {
     switch (priority) {

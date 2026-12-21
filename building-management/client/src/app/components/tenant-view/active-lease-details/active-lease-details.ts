@@ -4,14 +4,12 @@ import { TenantManagement } from "../../../../services/tenant-management/tenant-
 
 @Component({
   selector: "app-active-lease-details",
-  imports: [],
   templateUrl: "./active-lease-details.html",
   styleUrl: "./active-lease-details.scss",
 })
 export class ActiveLeaseDetails {
   private _tenantManangement = inject(TenantManagement);
   private _modalManagement = inject(ModalManagment);
-
   readonly leaseUnit = this._tenantManangement.tenantActiveUnit;
 
   public updateShowLeaseModal() {
