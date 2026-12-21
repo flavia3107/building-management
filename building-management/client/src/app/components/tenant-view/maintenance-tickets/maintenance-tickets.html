@@ -8,7 +8,8 @@
 	<div class="bg-white rounded-xl border border-slate-200 p-5 shadow-xs space-y-3">
 		<div class="flex items-center justify-between gap-2 flex-wrap">
 			<div class="flex items-center gap-2">
-				<span [class]="getPriorityBadgeClass(ticket.priority)">{{ ticket.priority }}</span>
+				<span class="px-2 py-0.5 rounded text-xs font-bold" [class]="priorityClass[ticket.priority]">
+					{{ ticket.priority }}</span>
 				<span class="text-xs text-slate-400">{{ ticket.createdAt }}</span>
 			</div>
 			<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border"
