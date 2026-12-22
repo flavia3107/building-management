@@ -1,5 +1,4 @@
 <div class="space-y-8">
-	<!-- Header -->
 	<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
 		<div>
 			<h1 class="text-2xl font-bold text-slate-900 tracking-tight">Building Manager Dashboard</h1>
@@ -15,7 +14,6 @@
 		</div>
 	</div>
 
-	<!-- KPI Cards -->
 	<app-dashboard-statistics />
 
 	<!-- Section Tabs -->
@@ -37,12 +35,10 @@
 		</button>
 	</div>
 
-	<!-- Tab 1: Units & Leases Directory -->
 	@if (managerTab() === 'UNITS') {
 	<app-units-directory />
 	}
 
-	<!-- Tab 2: Maintenance Ticket Triage -->
 	@if (managerTab() === 'TICKETS') {
 	<app-tickets />
 	}

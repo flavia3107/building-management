@@ -20,7 +20,7 @@ export class Tickets {
     this._ticketManangement.updatePreviewPhoto(ticket)
   }
 
-  updateTicketStatus(ticketId: string, event: Event): void {
+  public updateTicketStatus(ticketId: string, event: Event): void {
     const newStatus = (event.target as HTMLSelectElement).value as TicketStatus;
     this._ticketManangement.tickets.update(list =>
       list.map(t => (t.id === ticketId ? { ...t, status: newStatus } : t))

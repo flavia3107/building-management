@@ -16,7 +16,6 @@ export class AssignLease {
   private _unitManager = inject(UnitManagement);
   readonly unit = this._unitManager.selectedUnitForLease;
   readonly units = this._unitManager.units;
-  // Candidate tenants for Assign Lease modal
   readonly availableTenants: TenantOption[] = [
     { id: 'usr_alex', name: 'Alex Rivera', email: 'alex.rivera@example.com' },
     { id: 'usr_maya', name: 'Maya Lin', email: 'maya.lin@example.com' },
@@ -24,8 +23,7 @@ export class AssignLease {
     { id: 'usr_priya', name: 'Priya Patel', email: 'priya.patel@example.com' }
   ];
 
-  // Reactive Forms
-  assignLeaseForm: FormGroup = this._fb.group({
+  readonly assignLeaseForm: FormGroup = this._fb.group({
     tenantId: ['usr_maya', Validators.required],
     startDate: ['2026-12-15', Validators.required],
     endDate: ['2027-12-14', Validators.required]
@@ -36,7 +34,7 @@ export class AssignLease {
     this._unitManager.updateSelectedUnitForLease(null);
   }
 
-  confirmAssignLease(): void {
+  public confirmAssignLease(): void {
     const targetUnit = this.unit();
     if (!targetUnit || this.assignLeaseForm.invalid) return;
 
@@ -44,7 +42,6 @@ export class AssignLease {
     const tenant = this.availableTenants.find((t: { id: any; }) => t.id === tenantId);
     if (!tenant) return;
 
-    // Atomic state update simulating DB transaction (Lease insert + Unit OCCUPIED update)
     this.units.update(list =>
       list.map(u =>
         u.id === targetUnit.id
@@ -59,7 +56,6 @@ export class AssignLease {
           : u
       )
     );
-
     this._unitManager.updateSelectedUnitForLease(null);
     this._notification.triggerToast(`Lease assigned to ${tenant.name} for Unit ${targetUnit.unitNumber}`);
   }
