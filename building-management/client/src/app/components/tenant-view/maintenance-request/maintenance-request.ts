@@ -19,20 +19,18 @@ export class MaintenanceRequest {
 
   readonly tenantActiveUnit = input<any>();
   readonly tickets = this._ticketManagement.tickets;
-
-  mockPhotoAttached = signal(false);
-
-  ticketForm: FormGroup = this._fb.group({
+  readonly mockPhotoAttached = signal(false);
+  readonly ticketForm: FormGroup = this._fb.group({
     title: ['', [Validators.required, Validators.minLength(4)]],
     priority: ['MEDIUM', Validators.required],
     description: ['', [Validators.required, Validators.minLength(8)]]
   });
 
-  toggleMockPhotoAttachment(): void {
+  public toggleMockPhotoAttachment(): void {
     this.mockPhotoAttached.update(v => !v);
   }
 
-  submitTenantTicket(): void {
+  public submitTenantTicket(): void {
     if (this.ticketForm.invalid) return;
 
     const { title, priority, description } = this.ticketForm.value;

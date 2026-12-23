@@ -34,14 +34,14 @@ export class UnitsDirectory {
     });
   });
 
-  markUnitReady(unit: Unit): void {
+  public markUnitReady(unit: Unit): void {
     this.units.update(list =>
       list.map(u => (u.id === unit.id ? { ...u, status: 'VACANT' } : u))
     );
     this._notification.triggerToast(`Unit ${unit.unitNumber} marked as VACANT and ready for leasing`);
   }
 
-  terminateLease(unit: Unit): void {
+  public terminateLease(unit: Unit): void {
     this.units.update(list =>
       list.map(u =>
         u.id === unit.id
@@ -59,11 +59,11 @@ export class UnitsDirectory {
     this._notification.triggerToast(`Lease terminated · Unit ${unit.unitNumber} is now VACANT`);
   }
 
-  openAssignModal(unit: Unit): void {
+  public openAssignModal(unit: Unit): void {
     this._unitManagment.updateSelectedUnitForLease(unit);
   }
 
-  onSearchInput(event: Event): void {
+  public onSearchInput(event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.unitSearch.set(value);
   }

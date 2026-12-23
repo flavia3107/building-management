@@ -18,8 +18,7 @@ export class ManagerView {
   readonly tickets = this._ticketManagement.tickets;
   readonly openTicketsCount = this._ticketManagement.openTicketsCount;
   readonly units = this._unitManagment.units;
-
-  managerTab = signal<'UNITS' | 'TICKETS'>('UNITS');
+  readonly managerTab = signal<'UNITS' | 'TICKETS'>('UNITS');
 
   public updateManagerTab(activeTab: 'UNITS' | 'TICKETS') {
     this.managerTab.set(activeTab);
