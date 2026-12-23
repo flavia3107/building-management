@@ -5,13 +5,16 @@ import { UserRole } from "../../shared/configs/models";
   providedIn: "root",
 })
 export class Authentication {
-  currentRole = signal<UserRole>('MANAGER');
-  // Logged-in Tenant Identity (for Tenant Portal view)
+  private _currentRole = signal<UserRole>('MANAGER');
   readonly currentTenantId = 'usr_alex';
   readonly currentTenantName = 'Alex Rivera';
 
-  setRole(role: UserRole): void {
-    this.currentRole.set(role);
+  public setRole(role: UserRole): void {
+    this._currentRole.set(role);
+  }
+
+  public getRole() {
+    return this._currentRole;
   }
 
 }

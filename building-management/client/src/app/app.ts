@@ -28,7 +28,7 @@ export class App {
 
   readonly selectedUnitForLease = this._unitManager.selectedUnitForLease;
   readonly previewPhotoModal = this._ticketManagement.previewPhotoModal;
-  readonly currentRole = this._auth.currentRole;
+  readonly currentRole = this._auth.getRole();
   readonly toastMessage = this._notification.getMessage();
   readonly showLeasePdfModal = this._modalManagement.getShowLeasePdfModal();
 }

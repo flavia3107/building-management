@@ -9,7 +9,7 @@ import { UserRole } from "../../../shared/configs/models";
 })
 export class NavigationBar {
   private _auth = inject(Authentication);
-  readonly currentRole = this._auth.currentRole;
+  readonly currentRole = this._auth.getRole();
   readonly mainDescription = computed(() => this._setDescription(this.currentRole()));
 
   public setRole(role: UserRole) {
