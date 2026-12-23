@@ -15,8 +15,7 @@ export class MaintenanceTickets {
   readonly tickets = this._ticketManagement.tickets;
   readonly statusClass = STATUS_CLASSES;
   readonly priorityClass = PRIORITY_CLASSES;
-
-  tenantTickets = computed(() =>
+  readonly tenantTickets = computed(() =>
     this.tickets().filter(t => t.tenantId === this._tenantManagement.currentTenantId)
   );
 }
