@@ -10,8 +10,7 @@ export class TenantManagement {
   readonly currentTenantId = 'usr_alex';
   readonly currentTenantName = 'Alex Rivera';
   readonly units = this._unitManager.units;
-
-  tenantActiveUnit = computed(() =>
+  readonly tenantActiveUnit = computed(() =>
     this.units().find((u) => u.tenantId === this.currentTenantId && u.status === 'OCCUPIED') || null
   );
 }
