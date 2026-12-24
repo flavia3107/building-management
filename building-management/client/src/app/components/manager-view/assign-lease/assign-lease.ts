@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Notification } from '../../../../services/notification/notification';
 import { UnitManagement } from '../../../../services/unit-management/unit-management';
+import { DUMMY_TENANT_DATA } from '../../../../shared/configs/constants-config';
 import { TenantOption } from '../../../../shared/configs/models';
 
 @Component({
@@ -16,12 +17,7 @@ export class AssignLease {
   private _unitManager = inject(UnitManagement);
   readonly unit = this._unitManager.selectedUnitForLease;
   readonly units = this._unitManager.units;
-  readonly availableTenants: TenantOption[] = [
-    { id: 'usr_alex', name: 'Alex Rivera', email: 'alex.rivera@example.com' },
-    { id: 'usr_maya', name: 'Maya Lin', email: 'maya.lin@example.com' },
-    { id: 'usr_liam', name: 'Liam O’Connor', email: 'liam.oconnor@example.com' },
-    { id: 'usr_priya', name: 'Priya Patel', email: 'priya.patel@example.com' }
-  ];
+  readonly availableTenants: TenantOption[] = DUMMY_TENANT_DATA;
 
   readonly assignLeaseForm: FormGroup = this._fb.group({
     tenantId: ['usr_maya', Validators.required],

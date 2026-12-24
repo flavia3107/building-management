@@ -109,4 +109,11 @@ export const DUMMY_MAINTENANCE_DATA: MaintenanceTicket[] = [
 		createdAt: '1 week ago',
 		hasPhoto: false
 	}
+];
+
+export const DUMMY_TENANT_DATA = [
+	{ id: 'usr_alex', name: 'Alex Rivera', email: 'alex.rivera@example.com' },
+	{ id: 'usr_maya', name: 'Maya Lin', email: 'maya.lin@example.com' },
+	{ id: 'usr_liam', name: 'Liam O’Connor', email: 'liam.oconnor@example.com' },
+	{ id: 'usr_priya', name: 'Priya Patel', email: 'priya.patel@example.com' }
 ]
