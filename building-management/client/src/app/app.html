@@ -14,20 +14,19 @@
     }
   </main>
 
-  <!-- ==================== MODAL: ASSIGN LEASE (ATOMIC TRANSACTION) ==================== -->
+  <!-- ==================== MODALS ==================== -->
   @if (selectedUnitForLease(); as unit) {
   <app-assign-lease />
   }
 
-  <!-- ==================== MODAL: LEASE PDF PREVIEW ==================== -->
   @if (showLeasePdfModal()) {
   <app-lease-details />
   }
 
-  <!-- ==================== MODAL: TICKET PHOTO PREVIEW ==================== -->
   @if (previewPhotoModal()) {
   <app-preview-photo-modal />
   }
+
 </div>
 <!-- to do: implement backend -->
 <!-- to do: add configuration in main portfolio -->
